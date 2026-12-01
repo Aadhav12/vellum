@@ -6,10 +6,10 @@
 .v-card__body { padding: 20px 22px; } .v-card--flush .v-card__body { padding: 0; }
 .v-card__foot { padding: 10px 22px; border-top: var(--line-soft); background: var(--g-50); display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
 .v-card--interactive { cursor: pointer; }
-.v-card--interactive::after { content: ''; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px; background: var(--t, var(--accent)); transform: scaleX(0); transform-origin: left; transition: transform var(--d3) var(--ease); }
-.v-card--interactive:hover, .v-card--interactive:focus-visible { transform: translate(-3px, -3px); box-shadow: 3px 3px 0 var(--t, var(--accent)); }
+.v-card--interactive::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--t, var(--accent)); transform: scaleX(0); transform-origin: left; transition: transform var(--d3) var(--ease); }
+.v-card--interactive:hover, .v-card--interactive:focus-visible { transform: translateY(-2px); border-color: var(--t, var(--accent)); }
 .v-card--interactive:hover::after, .v-card--interactive:focus-visible::after { transform: scaleX(1); }
-.v-card--interactive:active { transform: translate(0, 0); box-shadow: none; transition-duration: 60ms; }
+.v-card--interactive:active { transform: none; transition-duration: 60ms; }
 
 /* tabs */
 .v-tabs__list { position: relative; display: flex; gap: 28px; border-bottom: var(--line); overflow-x: auto; scrollbar-width: none; }
@@ -26,7 +26,7 @@
 .v-tabs--box .v-tabs__list > button { padding: 9px 16px; border: var(--line); margin-right: -1px; background: var(--g-50); position: relative; }
 .v-tabs--box .v-tabs__list > button[aria-selected='true'] { background: var(--paper); border-bottom-color: var(--paper); z-index: 1; }
 .v-tabs--box .v-tabs__list::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ink); z-index: 0; }
-.v-tabs--box .v-tabs__ind { top: -1px; bottom: auto; height: 3px; z-index: 2; }
+.v-tabs--box .v-tabs__ind { top: 0; bottom: auto; height: 3px; z-index: 2; }
 .v-tabs--box .v-tabs__panel { border: var(--line); border-top: 0; padding: 18px; }
 
 /* top bar */

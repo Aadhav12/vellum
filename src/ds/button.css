@@ -23,16 +23,16 @@
 
 /* variants */
 .v-btn--primary { --b-bg: var(--ink); --b-fg: var(--paper); --b-bd: var(--ink); --b-hover: var(--t, var(--accent)); }
-.v-btn--primary:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 2px 2px 0 var(--t, var(--accent)); border-color: var(--ink); }
+.v-btn--primary:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--t, var(--accent)); }
 .v-btn--primary:hover:not(:disabled) .v-btn__bg { transform: translateY(101%); } /* primary lifts instead of filling */
-.v-btn--primary:active:not(:disabled) { transform: translate(0, 0); box-shadow: 0 0 0 var(--t); }
+.v-btn--primary:active:not(:disabled) { transform: none; }
 
 .v-btn--accent { --b-bg: var(--t); --b-fg: #fff; --b-bd: var(--t); --b-hover: var(--t-ink); }
 [data-theme='dark'] .v-btn--accent, [data-theme='dark'].v-btn--accent { --b-fg: #0c0d0e; }
 [data-theme='dark'] .v-btn--accent { --b-hover: color-mix(in oklab, var(--t), white 14%); }
-.v-btn--accent:hover:not(:disabled) { border-color: var(--t-ink); box-shadow: 2px 2px 0 var(--ink); transform: translate(-2px, -2px); }
+.v-btn--accent:hover:not(:disabled) { border-color: var(--t-ink); transform: translateY(-1px); }
 .v-btn--accent:hover:not(:disabled) .v-btn__bg { transform: translateY(0); }
-.v-btn--accent:active:not(:disabled) { transform: translate(0, 0); box-shadow: none; }
+.v-btn--accent:active:not(:disabled) { transform: none; }
 
 .v-btn--outline:hover:not(:disabled) { --b-bd: var(--t, var(--ink)); }
 .v-btn--outline[data-tone] { --b-bd: var(--t); --b-fg: var(--t-ink); --b-hover: var(--t-10); }

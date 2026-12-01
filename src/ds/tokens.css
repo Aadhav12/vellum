@@ -46,8 +46,6 @@
   --d4: 520ms;
 
   /* ---- elevation: no blur, just offset ink ---- */
-  --lift-1: 2px 2px 0 var(--ink);
-  --lift-2: 4px 4px 0 var(--ink);
   --float: 0 12px 32px -8px rgba(20, 20, 20, 0.22), 0 2px 6px rgba(20, 20, 20, 0.08);
 
   --z-top: 50; --z-pop: 1000; --z-modal: 900; --z-toast: 1200; --z-tip: 1300;

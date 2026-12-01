@@ -94,7 +94,7 @@ function Buttons() {
   const [load, setLoad] = useState(false);
   const [p, setP] = useState(true);
   return (
-    <Section n={2} title="Buttons" note="hover: fills sweep, primary + accent lift on an offset shadow">
+    <Section n={2} title="Buttons" note="hover: fills sweep, primary + accent lift 1px">
       <div className="sc-grid g2">
         <Demo label="Variants"><Row><Button variant="primary">Continue</Button><Button variant="accent">Start set</Button><Button>Retake</Button><Button variant="soft">Soft</Button><Button variant="ghost">Back</Button><Button variant="danger">Reset</Button><Button variant="link">Link style</Button><Button disabled>Locked</Button></Row>
           <span className="v-label">Sizes</span><Row><Button size="xs">Tiny</Button><Button size="sm">Small</Button><Button>Medium</Button><Button size="lg" variant="accent">Large</Button></Row>
@@ -116,7 +116,7 @@ function Inputs() {
   const [tags, setTags] = useState(['Verben', 'B1']); const [otp, setOtp] = useState('');
   const bad = !/^\S+@\S+\.\S+$/.test(email);
   return (
-    <Section n={3} title="Inputs" note="hover tints the border, focus draws a bar + halo">
+    <Section n={3} title="Inputs" note="hover tints the border, focus adds an even halo">
       <div className="sc-grid g2">
         <Demo className="sc-stack">
           <Field label="Text" hint="Hint text sits under the field."><Input placeholder="Deutsch…" /></Field>

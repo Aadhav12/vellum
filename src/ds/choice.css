@@ -67,7 +67,7 @@
 .v-seg > button[aria-checked='true'] { color: #fff; }
 [data-theme='dark'] .v-seg > button[aria-checked='true'] { color: #0c0d0e; }
 .v-seg > button:disabled { color: var(--g-300); cursor: not-allowed; }
-.v-seg__ind { position: absolute; z-index: 0; top: -1px; bottom: -1px; left: 0; background: var(--t, var(--accent)); transition: transform var(--d3) var(--ease), width var(--d3) var(--ease), background-color var(--d3) var(--ease); }
+.v-seg__ind { position: absolute; z-index: 0; top: 0; bottom: 0; left: 0; background: var(--t, var(--accent)); transition: transform var(--d3) var(--ease), width var(--d3) var(--ease), background-color var(--d3) var(--ease); }
 .v-seg:not([data-ready]) > button[aria-checked='true'] { background: var(--accent); }
 .v-seg > button:focus-visible { outline-offset: -3px; }
 

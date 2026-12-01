@@ -17,7 +17,7 @@
 .v-floating[data-side='bottom'][data-state='closed'] { transform: translateY(-6px) scale(0.985); transform-origin: top; }
 .v-floating[data-side='top'][data-state='closed'] { transform: translateY(6px) scale(0.985); transform-origin: bottom; }
 .v-floating[data-side='left'][data-state='closed'] { transform: translateX(6px); } .v-floating[data-side='right'][data-state='closed'] { transform: translateX(-6px); }
-.v-menu-surface { background: var(--paper); border: var(--line); box-shadow: var(--lift-2); }
+.v-menu-surface { background: var(--paper); border: var(--line); box-shadow: var(--float); }
 .v-menu-surface:not([data-state='closed']) .v-list > [role='option'], .v-menu-surface:not([data-state='closed']) .v-menuitem { animation: v-item var(--d3) var(--ease) backwards; }
 .v-list > [role='option']:nth-child(2) { animation-delay: 15ms; } .v-list > [role='option']:nth-child(3) { animation-delay: 30ms; } .v-list > [role='option']:nth-child(4) { animation-delay: 45ms; } .v-list > [role='option']:nth-child(5) { animation-delay: 60ms; } .v-list > [role='option']:nth-child(n+6) { animation-delay: 75ms; }
 @keyframes v-item { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
