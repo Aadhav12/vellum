@@ -21,3 +21,8 @@ export * from './Overlay';
 export * from './Layout';
 export * from './Path';
 export * from './dates';
+export * from './charts/core';
+export * from './charts/cartesian';
+export * from './charts/radial';
+export * from './charts/matrix';
+export * from './charts/mini';

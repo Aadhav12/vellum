@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
-  Accordion, Alert, AnimatedNumber, Avatar, AvatarGroup, Badge, Breadcrumb, Button, ButtonGroup, Calendar, Card, Checkbox, Chip, Choice, ChoiceList, Combobox, CommandPalette, ContinueBar,
+  Accordion, AreaChart, BarChart, BoxPlot, BubbleChart, BulletChart, CalendarHeatmap, CandlestickChart, DonutChart, FunnelChart, Gauge, Heatmap, Histogram, LineChart, PieChart, RadarChart, RadialProgress, RankList, ScatterChart, SegmentedBar, Sparkline, StatTile, Treemap, WaterfallChart, Alert, AnimatedNumber, Avatar, AvatarGroup, Badge, Breadcrumb, Button, ButtonGroup, Calendar, Card, Checkbox, Chip, Choice, ChoiceList, Combobox, CommandPalette, ContinueBar,
   DateField, DatePicker, DateRangePicker, Divider, Drawer, Dropzone, EmptyState, FeedbackBar, Field, Icon, IconButton, Input, Kbd, MasteryBar, Menu, Modal, NumberInput, OTPInput,
   PasswordInput, PathMap, PathNode, PathSection, Pagination, Popover, Progress, Radio, RadioGroup, SearchInput, Segmented, Select, Skeleton, Slider, Spinner, Stat, Stepper, Switch, Table, Tabs,
   Tag, TagInput, Textarea, TimeField, Ticks, Timeline, ToastProvider, ToggleButton, Tooltip, TopBar, UmlautBar, useToast, type DateRange, type Tone, type TickState,
 } from '../ds';
 
 const ACCENTS: Array<[Tone, number]> = [['rose', 5], ['clay', 40], ['amber', 72], ['olive', 112], ['green', 148], ['jade', 172], ['teal', 192], ['cyan', 210], ['azure', 236], ['blue', 259], ['violet', 286], ['plum', 322]];
-const SECTIONS = ['Foundations', 'Buttons', 'Inputs', 'Selects', 'Date & time', 'Choice controls', 'Sliders', 'Feedback', 'Overlays', 'Navigation', 'Data display', 'Path', 'In context'];
+const SECTIONS = ['Foundations', 'Buttons', 'Inputs', 'Selects', 'Date & time', 'Choice controls', 'Sliders', 'Feedback', 'Overlays', 'Navigation', 'Data display', 'Charts', 'Path', 'In context'];
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
 
 function Section({ n, title, note, children }: { n: number; title: string; note?: string; children: ReactNode }) {
@@ -46,7 +46,7 @@ export function App() {
             <p>Vellum is a square, hairline-ruled React component system. Twelve accents share one lightness and chroma — pick any and every control re-tints, in light or dark.</p>
           </div>
           <Foundations accent={accent} setAccent={setAccent} />
-          <Buttons /><Inputs /><Selects /><DateTime /><Choices /><Sliders /><Feedback /><Overlays openCmd={() => setCmd(true)} /><Navigation /><Data /><PathSec /><Context />
+          <Buttons /><Inputs /><Selects /><DateTime /><Choices /><Sliders /><Feedback /><Overlays openCmd={() => setCmd(true)} /><Navigation /><Data /><ChartsSec /><PathSec /><Context />
           <div className="sc-foot">Vellum · React 18 · zero runtime dependencies · all motion respects prefers-reduced-motion</div>
         </main>
       </div>
@@ -344,7 +344,7 @@ function Data() {
 /* --------------------------------------------------------------------- 12 */
 function PathSec() {
   return (
-    <Section n={12} title="Path" note="square nodes · filled = done · outline = current · hatched = review · dashed = locked">
+    <Section n={13} title="Path" note="square nodes · filled = done · outline = current · hatched = review · dashed = locked">
       <div className="sc-grid" style={{ gridTemplateColumns: 'minmax(0,1fr) 300px', alignItems: 'start' }}>
         <Card style={{ padding: 0 }}><div style={{ padding: 16 }}>
           <ContinueBar title="Recheck · Zunahme und Abnahme" />
@@ -371,7 +371,7 @@ function Context() {
   const check = () => { if (res !== null) { setRes(null); setAns(''); setI((n) => n + 1); ref.current?.focus(); return; } setRes(ans.trim().toLowerCase() === 'to increase'); };
   const items: TickState[] = Array.from({ length: 12 }, (_, k) => (k < i ? 'ok' : k === i ? 'cur' : undefined));
   return (
-    <Section n={13} title="In context" note="a flashcard assembled from the parts above">
+    <Section n={14} title="In context" note="a flashcard assembled from the parts above">
       <Card className="sc-phone" title="Flashcards" meta={`${Math.min(i + 1, 12)} / 12`} style={{ maxWidth: 520 }}>
         <Row><Tag solid>Round 2</Tag><span className="v-mono v-muted" style={{ fontSize: 12.5 }}>timer: word appears → first key</span></Row>
         <div style={{ margin: '12px 0 16px' }}><Ticks items={items} /></div>
@@ -380,6 +380,66 @@ function Context() {
         {res !== null && <div style={{ marginTop: 12 }}><FeedbackBar ok={res}>{res ? 'Correct · 0.7 s' : <>Not quite — <b>to increase</b></>}</FeedbackBar></div>}
         <div style={{ marginTop: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><span className="v-mono v-muted" style={{ fontSize: 12.5 }}>type “to increase”</span><Button variant="primary" iconRight="arrowRight" onClick={check}>{res === null ? 'Check' : 'Continue'}</Button></div>
       </Card>
+    </Section>
+  );
+}
+
+/* --------------------------------------------------------------- charts */
+const rnd = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+function ChartsSec() {
+  const r = rnd(42);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const grow = (a: number, b: number) => months.map((_, i) => Math.round(a + (b - a) * (i / 11) + (r() - 0.5) * 14));
+  const lines = [{ name: 'Verben', data: grow(20, 180) }, { name: 'Nomen', data: grow(30, 240) }, { name: 'Adjektive', data: grow(10, 110) }];
+  const cats = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const days = Object.fromEntries(Array.from({ length: 180 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - i); const v = r() < 0.28 ? 0 : Math.round(r() * 40); return [d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), v]; }));
+  const times = Array.from({ length: 160 }, () => 0.4 + (r() + r() + r()) * 0.9);
+  const scatter = (n: number, ox: number, oy: number) => Array.from({ length: n }, (_, i) => ({ x: ox + r() * 40, y: oy + r() * 40 + i * 0.4, r: 5 + r() * 40, label: 'word ' + (i + 1) }));
+  const candles = Array.from({ length: 28 }, (_, i) => { const o = 100 + Math.sin(i / 3) * 12 + i * 0.6; const c = o + (r() - 0.45) * 10; return { label: 'D' + (i + 1), o, c, h: Math.max(o, c) + r() * 5, l: Math.min(o, c) - r() * 5 }; });
+  return (
+    <Section n={12} title="Charts" note="svg · zero dependencies · hover, legend toggle, table view on every chart">
+      <div className="sc-grid g4">
+        <StatTile label="Words learned" value="1,284" delta="12%" up trend={[3, 5, 4, 8, 9, 8, 12, 14, 13, 17, 19, 22]} hint="vs last month" />
+        <StatTile label="Avg first key" value="0.82 s" delta="0.1 s" up={false} trend={[1.4, 1.3, 1.25, 1.1, 1.05, 0.98, 0.9, 0.88, 0.85, 0.82]} hint="lower is better" />
+        <StatTile label="Misses" value="14" delta="3" up goodUp={false} trend={[5, 8, 4, 9, 6, 11, 10, 12, 9, 14]} hint="this week" />
+        <div className="sc-stack"><span className="v-label">Bars as sparkline</span><Sparkline bars data={[4, 7, 3, 9, 12, 8, 15, 11]} width={160} height={40} /><span className="v-label">Segmented</span><SegmentedBar parts={[{ name: 'New', value: 40 }, { name: 'Learning', value: 90 }, { name: 'Known', value: 210 }]} /></div>
+      </div>
+      <div className="sc-grid g2" style={{ marginTop: 20 }}>
+        <LineChart title="Words learned" subtitle="Cumulative, by word type" x={months} series={lines} smooth />
+        <AreaChart title="Reviews per month" subtitle="Stacked area" x={months} series={lines} stacked />
+        <BarChart title="Reviews per weekday" subtitle="Single series · values at the cap" categories={cats} series={[{ name: 'Reviews', data: [42, 58, 51, 64, 39, 22, 17] }]} />
+        <BarChart title="Correct vs missed" subtitle="Grouped" categories={cats} series={[{ name: 'Correct', data: [38, 52, 47, 60, 33, 20, 15] }, { name: 'Missed', data: [4, 6, 4, 4, 6, 2, 2] }]} />
+        <BarChart title="Time per format" subtitle="Stacked, minutes" categories={['Flashcards', 'Article', 'Plural', 'Cloze', 'Reading']} series={[{ name: 'Practice', data: [14, 6, 5, 9, 7] }, { name: 'Test', data: [6, 3, 4, 8, 5] }, { name: 'Review', data: [4, 2, 2, 3, 3] }]} orientation="horizontal" stacked />
+        <BarChart title="Most missed words" subtitle="Horizontal lollipop" orientation="horizontal" lollipop categories={['die Abnahme', 'der Rückgang', 'wachsen', 'das Wachstum', 'zunehmen']} series={[{ name: 'Misses', data: [14, 11, 9, 6, 3] }]} />
+        <Histogram title="Answer time" subtitle="Distribution, seconds" values={times} bins={12} name="Answers" />
+        <WaterfallChart title="Words this month" subtitle="Net change" steps={[{ label: 'Start', value: 0, total: true }, ...[['New', 80], ['Relearned', 24], ['Forgot', -31], ['Merged', -9], ['Added', 40]].map(([label, value]) => ({ label: label as string, value: value as number })), { label: 'End', value: 0, total: true }].map((s, i) => (i === 0 ? { ...s, value: 100 } : s))} />
+        <ScatterChart title="Time vs accuracy" subtitle="Each point is a word" xTitle="seconds" yTitle="accuracy %" series={[{ name: 'Verben', points: scatter(22, 1, 40) }, { name: 'Nomen', points: scatter(22, 2, 30) }]} />
+        <BubbleChart title="Frequency × difficulty" subtitle="Bubble area = reviews" xTitle="frequency" yTitle="difficulty" series={[{ name: 'Verben', points: scatter(9, 5, 10) }, { name: 'Nomen', points: scatter(9, 20, 30) }, { name: 'Adj.', points: scatter(7, 40, 20) }]} />
+        <PieChart title="Words by type" data={[{ name: 'Nomen', value: 240 }, { name: 'Verben', value: 180 }, { name: 'Adjektive', value: 110 }, { name: 'Adverbien', value: 52 }, { name: 'Other', value: 28 }]} />
+        <DonutChart title="Mastery" subtitle="160 words in Set 1" center={<><b>160</b><span>words</span></>} data={[{ name: 'Mastered', value: 29 }, { name: 'Solid', value: 35 }, { name: 'Familiar', value: 40 }, { name: 'Learning', value: 24 }, { name: 'New', value: 32 }]} />
+        <RadarChart title="Skill profile" subtitle="This month vs last" axes={['Articles', 'Plurals', 'Forms', 'Rektion', 'Synonyms', 'Reading']} series={[{ name: 'Now', data: [90, 74, 62, 70, 58, 85] }, { name: 'Last month', data: [70, 60, 45, 52, 50, 72] }]} max={100} />
+        <Treemap title="Words per topic" data={[{ name: 'Grafiken', value: 160 }, { name: 'Veränderungen', value: 120 }, { name: 'Darstellen', value: 90 }, { name: 'Gesellschaft', value: 70 }, { name: 'Umwelt', value: 55 }, { name: 'Arbeit', value: 40 }, { name: 'Medien', value: 30 }, { name: 'Sonst', value: 18 }]} />
+        <Heatmap title="When you practise" subtitle="Reviews by weekday and hour" rows={cats} cols={['6', '9', '12', '15', '18', '21']} values={cats.map(() => ['6', '9', '12', '15', '18', '21'].map(() => Math.round(r() * 60)))} />
+        <CalendarHeatmap title="Daily activity" subtitle="Words reviewed, last 26 weeks" data={days} />
+        <FunnelChart title="Path completion" subtitle="Learners reaching each node" stages={[{ name: 'Warm-up', value: 1000 }, { name: 'Introduce', value: 820 }, { name: 'Flashcards', value: 610 }, { name: 'Reading', value: 430 }, { name: 'Set test', value: 280 }]} />
+        <CandlestickChart title="Daily score range" subtitle="Open · high · low · close, hollow = down" data={candles} />
+        <BoxPlot title="Score spread by set" data={[1, 2, 3, 4, 5].map((n) => ({ label: 'Set ' + n, min: 40 + n * 2, q1: 55 + n * 3, med: 68 + n * 2, q3: 80 + n, max: 94 + (n % 3) }))} />
+        <div className="c-frame" style={{ border: 'var(--line-soft)', padding: '16px 18px' }}>
+          <h4 style={{ font: '500 15px var(--sans)', marginBottom: 16 }}>Gauges, rings &amp; bullets</h4>
+          <div className="sc-row" style={{ gap: 28, alignItems: 'flex-end' }}>
+            <Gauge value={72} label="health" bands={[{ to: 40, color: 'var(--red)' }, { to: 70, color: 'var(--warn)' }, { to: 100, color: 'var(--green)' }]} format={(n) => n + '%'} size={200} />
+            <RadialProgress value={64} label="set 4" />
+            <RadialProgress value={91} label="passed" color="var(--green)" size={96} stroke={8} />
+          </div>
+          <div className="sc-stack" style={{ marginTop: 22 }}><BulletChart label="Daily goal" value={32} target={40} ranges={[20, 40, 50]} /><BulletChart label="Streak" value={6} target={10} ranges={[4, 8, 12]} /></div>
+        </div>
+        <div className="c-frame" style={{ border: 'var(--line-soft)', padding: '16px 18px' }}>
+          <h4 style={{ font: '500 15px var(--sans)', marginBottom: 14 }}>Rank list</h4>
+          <RankList items={[{ name: 'Grafiken', value: 94 }, { name: 'Veränderungen', value: 81 }, { name: 'Darstellen', value: 66 }, { name: 'Gesellschaft', value: 52 }, { name: 'Umwelt', value: 31 }]} format={(n) => n + '%'} />
+          <h4 style={{ font: '500 15px var(--sans)', margin: '22px 0 12px' }}>Tall segmented bar</h4>
+          <SegmentedBar tall parts={[{ name: 'Verben', value: 46 }, { name: 'Nomen', value: 31 }, { name: 'Adjektive', value: 15 }, { name: 'Other', value: 8 }]} format={(n) => n + '%'} />
+        </div>
+      </div>
     </Section>
   );
 }

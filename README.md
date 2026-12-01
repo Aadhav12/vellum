@@ -29,3 +29,11 @@ Native `<input type="date">` is drawn by the browser, so `DateField` styles its 
 ## Motion
 
 Shared curves/durations are tokens (`--ease`, `--ease-in-out`, `--ease-spring`, `--d1…--d4`). Popups animate out as well as in, tabs/segments slide one indicator, and everything collapses to ~0ms under `prefers-reduced-motion`.
+
+## Charts
+
+SVG, zero dependencies, responsive, animated on enter. Every chart has a hover tooltip, legend (click to toggle series on line/bar), and a **Table** view so no value is hover-only.
+
+`LineChart` `AreaChart` (stacked) · `BarChart` (vertical / horizontal, grouped, stacked, lollipop) · `Histogram` · `ScatterChart` `BubbleChart` · `WaterfallChart` · `CandlestickChart` · `BoxPlot` · `PieChart` `DonutChart` · `RadarChart` · `Treemap` · `Heatmap` `CalendarHeatmap` · `FunnelChart` · `Gauge` `RadialProgress` · `BulletChart` · `SegmentedBar` · `Sparkline` · `StatTile` · `RankList`.
+
+Colour: categorical series use a fixed-order, CVD-validated set (`--s1…--s8`, light and dark) — more chromatic than the UI accents on purpose, since eight neighbours can't be told apart at accent chroma. Single-series and sequential charts (heatmaps, rank lists, rings) follow the live accent.
