@@ -1,0 +1,35 @@
+.v-select { position: relative; min-width: 0; }
+.v-select__btn { text-align: left; padding: 0; cursor: pointer; font-family: inherit; }
+.v-select__btn[data-open] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-20); background: var(--paper); }
+.v-select__btn[data-open] > .v-input__bar { transform: scaleX(1); }
+.v-select__val { flex: 1; min-width: 0; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; padding: 3px var(--ipx); min-height: calc(var(--ih) - 2px); }
+.v-select__ph { color: var(--g-400); } .v-select__single { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v-select__more { font: 12px var(--mono); color: var(--g-500); }
+.v-select__chev { margin-right: var(--ipx); color: var(--g-500); flex: none; transition: transform var(--d3) var(--ease), color var(--d2); }
+.v-select__btn[data-open] .v-select__chev, .v-select__chev[data-open] { transform: rotate(180deg); color: var(--accent-ink); }
+.v-select__btn:hover:not(:disabled) .v-select__chev { color: var(--ink); }
+.v-select__val .v-tagpill { height: 24px; font-size: 12.5px; } .v-select__val .v-tagpill span[role='button'] { display: grid; place-items: center; width: 18px; height: 18px; cursor: pointer; opacity: 0.6; transition: opacity var(--d1), background-color var(--d1), transform var(--d2) var(--ease); }
+.v-select__val .v-tagpill span[role='button']:hover { opacity: 1; background: var(--accent-20); transform: rotate(90deg); }
+
+/* popup surface — shared by select, menu, date picker, popover */
+.v-floating { transition: opacity var(--d2) var(--ease), transform var(--d3) var(--ease); will-change: opacity, transform; }
+.v-floating[data-state='closed'] { opacity: 0; pointer-events: none; transition-duration: 120ms; }
+.v-floating[data-side='bottom'][data-state='closed'] { transform: translateY(-6px) scale(0.985); transform-origin: top; }
+.v-floating[data-side='top'][data-state='closed'] { transform: translateY(6px) scale(0.985); transform-origin: bottom; }
+.v-floating[data-side='left'][data-state='closed'] { transform: translateX(6px); } .v-floating[data-side='right'][data-state='closed'] { transform: translateX(-6px); }
+.v-menu-surface { background: var(--paper); border: var(--line); box-shadow: var(--lift-2); }
+.v-menu-surface:not([data-state='closed']) .v-list > [role='option'], .v-menu-surface:not([data-state='closed']) .v-menuitem { animation: v-item var(--d3) var(--ease) backwards; }
+.v-list > [role='option']:nth-child(2) { animation-delay: 15ms; } .v-list > [role='option']:nth-child(3) { animation-delay: 30ms; } .v-list > [role='option']:nth-child(4) { animation-delay: 45ms; } .v-list > [role='option']:nth-child(5) { animation-delay: 60ms; } .v-list > [role='option']:nth-child(n+6) { animation-delay: 75ms; }
+@keyframes v-item { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+
+.v-list { max-height: 280px; overflow: auto; padding: 4px 0; outline: none; }
+.v-list > [role='option'] { position: relative; display: flex; align-items: center; gap: 10px; padding: 7px 12px 7px 14px; font-size: 14.5px; cursor: pointer; transition: background-color var(--d1), padding var(--d3) var(--ease), color var(--d2); }
+.v-list > [role='option']::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); transform: scaleY(0); transition: transform var(--d3) var(--ease); }
+.v-list > [data-active] { background: var(--accent-10); padding-left: 18px; } .v-list > [data-active]::before { transform: scaleY(1); }
+.v-list > [data-selected] { font-weight: 500; color: var(--accent-ink); }
+.v-list > [data-disabled] { color: var(--g-400); cursor: not-allowed; }
+.v-list__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .v-list__hint { font: 12px var(--mono); color: var(--g-500); } .v-list__ico { color: var(--g-500); }
+.v-list__check { color: var(--accent); opacity: 0; transform: scale(0.5); transition: opacity var(--d2), transform var(--d3) var(--ease-spring); }
+.v-list > [data-selected] .v-list__check { opacity: 1; transform: none; }
+.v-list__group { padding: 10px 14px 4px; font: 500 11px var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--g-500); } .v-list__group:not(:first-child) { border-top: var(--line-soft); margin-top: 4px; }
+.v-list__empty { padding: 16px; text-align: center; font-size: 13.5px; color: var(--g-500); }

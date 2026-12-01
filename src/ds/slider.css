@@ -1,0 +1,16 @@
+.v-slider { padding: 22px 8px 18px; --t-fill: var(--t, var(--accent)); }
+.v-slider__track { position: relative; height: 20px; touch-action: none; cursor: pointer; display: flex; align-items: center; }
+.v-slider__rail { position: absolute; left: 0; right: 0; height: 6px; border: var(--line); background: var(--paper); overflow: hidden; }
+.v-slider__rail i { position: absolute; top: 0; bottom: 0; background: var(--t-fill); transition: left var(--d2) var(--ease), width var(--d2) var(--ease); }
+.v-slider[data-drag] .v-slider__rail i { transition: none; }
+.v-slider__mark { position: absolute; top: 50%; width: 1px; height: 12px; background: var(--g-400); transform: translate(-50%, -50%); pointer-events: none; z-index: 0; }
+.v-slider__mark[data-in] { background: var(--ink); }
+.v-slider__mark em { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); font: normal 11px var(--mono); color: var(--g-500); white-space: nowrap; }
+.v-slider__thumb { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; background: var(--paper); border: 2px solid var(--ink); z-index: 1; cursor: grab; transition: transform var(--d3) var(--ease-spring), background-color var(--d2), border-color var(--d2), box-shadow var(--d3) var(--ease), left var(--d2) var(--ease); }
+.v-slider[data-drag] .v-slider__thumb { transition: transform var(--d3) var(--ease-spring), background-color var(--d2), border-color var(--d2), box-shadow var(--d3) var(--ease); }
+.v-slider__thumb:hover { transform: scale(1.2); border-color: var(--t-fill); box-shadow: 0 0 0 5px var(--t-10, var(--accent-10)); }
+.v-slider__thumb:focus-visible { outline: none; border-color: var(--t-fill); box-shadow: 0 0 0 5px var(--t-20, var(--accent-20)); transform: scale(1.2); }
+.v-slider__thumb[data-active] { cursor: grabbing; background: var(--t-fill); border-color: var(--t-fill); transform: scale(1.35); box-shadow: 0 0 0 7px var(--t-20, var(--accent-20)); }
+.v-slider__tip { position: absolute; bottom: calc(100% + 10px); left: 50%; padding: 2px 7px; background: var(--ink); color: var(--paper); font: 500 11.5px var(--mono); white-space: nowrap; opacity: 0; transform: translate(-50%, 6px); transform-origin: center; pointer-events: none; transition: opacity var(--d2), transform var(--d3) var(--ease); }
+.v-slider__thumb:hover .v-slider__tip, .v-slider__thumb:focus-visible .v-slider__tip, .v-slider__thumb[data-active] .v-slider__tip { opacity: 1; transform: translate(-50%, 0); }
+.v-slider.is-disabled { opacity: 0.45; pointer-events: none; }

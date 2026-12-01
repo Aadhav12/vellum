@@ -1,0 +1,31 @@
+# Vellum
+
+A square, ink-on-paper React design system: 1px rules, zero radius, serif for the language being learned, mono for labels, and **one accent at a time** — twelve of them.
+
+```bash
+npm install
+npm run dev      # showcase at http://localhost:5173
+npm run build    # typecheck + production build
+```
+
+## Colour
+
+Every accent is `oklch(0.60 0.066 <hue>)` (text: `oklch(0.465 0.058 <hue>)`), so all twelve share the original cyan's lightness and chroma — only hue moves.
+
+```html
+<html data-theme="light|dark" data-accent="rose|clay|amber|olive|green|jade|teal|cyan|azure|blue|violet|plum">
+```
+
+Any element can re-tint its subtree with `data-accent="…"`; single components take `tone="…"` (accents plus `green`, `red`, `warn`, `neutral`). Tokens live in `src/ds/tokens.css`.
+
+## Components
+
+`Button` `IconButton` `ButtonGroup` · `Tag` `Chip` `Kbd` `Badge` `Avatar` `Divider` · `Field` `Input` `Textarea` `NumberInput` `PasswordInput` `SearchInput` `OTPInput` `TagInput` `UmlautBar` `Dropzone` · `Select` (single / multi) `Combobox` · `Checkbox` `Radio` `Switch` `Choice` `Segmented` `ToggleButton` · `Slider` (single / range) · `DateField` (native, restyled) `Calendar` `DatePicker` `DateRangePicker` `TimeField` · `Tooltip` `Popover` `Menu` `Modal` `Drawer` `Toast` `CommandPalette` · `Alert` `FeedbackBar` `Progress` `Ticks` `MasteryBar` `Spinner` `Skeleton` `Stat` `AnimatedNumber` · `Card` `Tabs` `TopBar` `Breadcrumb` `Pagination` `Accordion` `Table` `Stepper` `Timeline` `EmptyState` · `PathMap` `PathNode` `ContinueBar`.
+
+## Dates, the odd one
+
+Native `<input type="date">` is drawn by the browser, so `DateField` styles its vendor parts (`::-webkit-datetime-edit-*-field`, `::-webkit-calendar-picker-indicator`, which is turned into a recolourable CSS mask) and inherits `color-scheme` for the OS popup. Details are commented in `src/ds/datetime.css`. For full control use `DatePicker` / `DateRangePicker`, which are custom.
+
+## Motion
+
+Shared curves/durations are tokens (`--ease`, `--ease-in-out`, `--ease-spring`, `--d1…--d4`). Popups animate out as well as in, tabs/segments slide one indicator, and everything collapses to ~0ms under `prefers-reduced-motion`.

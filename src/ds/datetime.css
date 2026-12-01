@@ -1,0 +1,171 @@
+/* ==========================================================================
+   NATIVE DATE INPUTS  (the odd one)
+
+   <input type="date"> is a replaced-ish widget: Chromium/Safari render its
+   parts in a UA shadow tree. You can't style it with normal selectors, so we
+   target the vendor pseudo-elements:
+
+     ::-webkit-datetime-edit                  the whole text area
+     ::-webkit-datetime-edit-fields-wrapper   flex row of fields
+     ::-webkit-datetime-edit-day-field        ┐
+     ::-webkit-datetime-edit-month-field      │ the editable segments
+     ::-webkit-datetime-edit-year-field       │
+     ::-webkit-datetime-edit-hour-field       │
+     ::-webkit-datetime-edit-minute-field     │
+     ::-webkit-datetime-edit-ampm-field       ┘
+     ::-webkit-datetime-edit-text             the separators ( / : - )
+     ::-webkit-calendar-picker-indicator      the glyph that opens the popup
+     ::-webkit-inner-spin-button / -clear-button   extras we hide
+
+   - The glyph is a background image by default (can't be recoloured), so we
+     turn it into a CSS mask over a currentColor fill — now it follows theme,
+     hover and accent.
+   - The popup itself belongs to the OS; the only lever is `color-scheme`,
+     which we inherit from [data-theme] so it flips with dark mode. Firefox
+     has no ::-webkit-* parts, so it gets the shell + colour-scheme only.
+   ========================================================================== */
+.v-datefield { padding-right: 0; }
+.v-datefield > input {
+  appearance: none; -webkit-appearance: none; font-family: var(--mono); font-size: 0.93em; letter-spacing: -0.01em;
+  color: var(--ink); min-height: calc(var(--ih) - 2px); color-scheme: inherit; cursor: text; position: relative;
+}
+.v-datefield > input::-webkit-datetime-edit { padding: 0; display: flex; align-items: center; }
+.v-datefield > input::-webkit-datetime-edit-fields-wrapper { padding: 0; display: flex; align-items: center; gap: 1px; }
+.v-datefield > input::-webkit-datetime-edit-text { color: var(--g-400); padding: 0 3px; transition: color var(--d2); }
+.v-datefield:focus-within > input::-webkit-datetime-edit-text { color: var(--accent); }
+.v-datefield > input::-webkit-datetime-edit-day-field,
+.v-datefield > input::-webkit-datetime-edit-month-field,
+.v-datefield > input::-webkit-datetime-edit-year-field,
+.v-datefield > input::-webkit-datetime-edit-hour-field,
+.v-datefield > input::-webkit-datetime-edit-minute-field,
+.v-datefield > input::-webkit-datetime-edit-second-field,
+.v-datefield > input::-webkit-datetime-edit-ampm-field,
+.v-datefield > input::-webkit-datetime-edit-week-field {
+  padding: 3px 4px; margin: 0; transition: background-color var(--d1), color var(--d1);
+}
+.v-datefield > input::-webkit-datetime-edit-day-field:hover,
+.v-datefield > input::-webkit-datetime-edit-month-field:hover,
+.v-datefield > input::-webkit-datetime-edit-year-field:hover,
+.v-datefield > input::-webkit-datetime-edit-hour-field:hover,
+.v-datefield > input::-webkit-datetime-edit-minute-field:hover { background: var(--accent-10); }
+/* the segment currently being edited becomes a solid accent block */
+.v-datefield > input::-webkit-datetime-edit-day-field:focus,
+.v-datefield > input::-webkit-datetime-edit-month-field:focus,
+.v-datefield > input::-webkit-datetime-edit-year-field:focus,
+.v-datefield > input::-webkit-datetime-edit-hour-field:focus,
+.v-datefield > input::-webkit-datetime-edit-minute-field:focus,
+.v-datefield > input::-webkit-datetime-edit-second-field:focus,
+.v-datefield > input::-webkit-datetime-edit-ampm-field:focus,
+.v-datefield > input::-webkit-datetime-edit-week-field:focus { background: var(--accent); color: #fff; outline: none; }
+[data-theme='dark'] .v-datefield > input::-webkit-datetime-edit-day-field:focus,
+[data-theme='dark'] .v-datefield > input::-webkit-datetime-edit-month-field:focus,
+[data-theme='dark'] .v-datefield > input::-webkit-datetime-edit-year-field:focus,
+[data-theme='dark'] .v-datefield > input::-webkit-datetime-edit-hour-field:focus,
+[data-theme='dark'] .v-datefield > input::-webkit-datetime-edit-minute-field:focus,
+[data-theme='dark'] .v-datefield > input::-webkit-datetime-edit-ampm-field:focus { color: #0c0d0e; }
+/* empty segments (dd / mm / yyyy placeholders) look like placeholders */
+.v-datefield > input:invalid::-webkit-datetime-edit,
+.v-datefield > input:not([value])::-webkit-datetime-edit { color: var(--g-400); }
+
+.v-datefield > input::-webkit-calendar-picker-indicator {
+  flex: none; width: 36px; height: calc(var(--ih) - 2px); margin: 0; padding: 0; cursor: pointer; opacity: 1;
+  background: var(--g-500); -webkit-mask: var(--cal-ico) center / 16px no-repeat; mask: var(--cal-ico) center / 16px no-repeat;
+  transition: background-color var(--d2) var(--ease), transform var(--d3) var(--ease);
+  border-left: 1px solid var(--g-300);
+}
+/* border on a masked element would be masked too — use a pseudo divider instead */
+.v-datefield > input::-webkit-calendar-picker-indicator { border-left: 0; }
+.v-datefield > input::-webkit-calendar-picker-indicator:hover { background: var(--accent); transform: translateY(-1px); }
+.v-datefield:focus-within > input::-webkit-calendar-picker-indicator { background: var(--accent-ink); }
+.v-datefield > input[type='time'], .v-datefield > input[type='time'] { --cal-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M8 14A6 6 0 108 2a6 6 0 000 12zM8 4.5V8l2.5 1.5'/%3E%3C/svg%3E"); }
+.v-datefield > input { --cal-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M2.5 3.5h11v10h-11zM2.5 6.5h11M5.5 1.5v3M10.5 1.5v3'/%3E%3C/svg%3E"); }
+.v-datefield > input[type='time'] { --cal-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M8 14A6 6 0 108 2a6 6 0 000 12zM8 4.5V8l2.5 1.5'/%3E%3C/svg%3E"); }
+.v-datefield > input::-webkit-inner-spin-button, .v-datefield > input::-webkit-clear-button { display: none; -webkit-appearance: none; }
+.v-datefield[data-disabled] > input::-webkit-calendar-picker-indicator { cursor: not-allowed; background: var(--g-300); }
+/* a hairline divider before the glyph, drawn on the shell instead of the masked element */
+.v-datefield::after { content: ''; position: absolute; right: 36px; top: 6px; bottom: 6px; width: 1px; background: var(--g-300); pointer-events: none; }
+
+/* ==========================================================================
+   CALENDAR
+   ========================================================================== */
+.v-cal-pop { padding: 0; }
+.v-cal { width: 292px; padding: 12px; user-select: none; background: var(--paper); }
+.v-cal[data-months='2'] { width: auto; }
+.v-cal__bar { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 10px; }
+.v-cal__title { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 30px; border: 0; background: none; font: 500 14.5px var(--sans); color: var(--ink); cursor: pointer; overflow: hidden; transition: background-color var(--d2); }
+.v-cal__title:hover { background: var(--g-100); }
+.v-cal__title span { display: inline-block; animation: v-title var(--d3) var(--ease); }
+.v-cal__title svg { color: var(--g-500); transition: transform var(--d3) var(--ease); } .v-cal__title svg[data-up] { transform: rotate(180deg); }
+@keyframes v-title { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.v-cal__body { overflow: hidden; }
+.v-cal__months { display: flex; gap: 20px; animation: v-slide-next var(--d4) var(--ease); }
+.v-cal__months[data-dir='-1'] { animation-name: v-slide-prev; }
+@keyframes v-slide-next { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes v-slide-prev { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+.v-cal__month { flex: 1; min-width: 0; }
+.v-cal[data-months='2'] .v-cal__month { width: 238px; flex: none; }
+.v-cal[data-months='2'] .v-cal__months { gap: 16px; }
+.v-cal__mtitle { text-align: center; font: 500 12px var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--g-500); margin: -2px 0 8px; }
+.v-cal__head, .v-cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.v-cal__head span { text-align: center; font: 500 11px/28px var(--mono); text-transform: uppercase; color: var(--g-500); border-bottom: var(--line-soft); margin-bottom: 4px; }
+.v-cal__wk { font: 11px/36px var(--mono); color: var(--g-400); text-align: center; }
+
+.v-cal__day { position: relative; height: 36px; border: 0; background: none; padding: 0; font: 14px var(--mono); color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: color var(--d2) var(--ease); isolation: isolate; }
+.v-cal__day::before { content: ''; position: absolute; inset: 2px; z-index: -1; background: var(--accent-10); box-shadow: inset 0 0 0 1px var(--accent); opacity: 0; transform: scale(0.7); transition: opacity var(--d2) var(--ease), transform var(--d3) var(--ease-spring), background-color var(--d2), box-shadow var(--d2); }
+.v-cal__day:hover:not(:disabled)::before, .v-cal__day:focus-visible::before { opacity: 1; transform: scale(1); }
+.v-cal__day:focus-visible { outline: none; }
+.v-cal__day span { transition: transform var(--d2) var(--ease-spring); }
+.v-cal__day:hover:not(:disabled) span { transform: translateY(-1px); }
+.v-cal__day[data-out] { color: var(--g-400); }
+.v-cal__day:disabled { color: var(--g-300); cursor: not-allowed; text-decoration: line-through; text-decoration-color: var(--g-300); }
+.v-cal__day[data-today]:not([data-sel])::after { content: ''; position: absolute; left: 50%; bottom: 5px; width: 14px; height: 2px; margin-left: -7px; background: var(--accent); }
+.v-cal__day[data-marked]::after { content: ''; position: absolute; right: 6px; top: 6px; width: 5px; height: 5px; background: var(--green); }
+.v-cal__day[data-sel], .v-cal__day[data-edge] { color: #fff; font-weight: 500; }
+[data-theme='dark'] .v-cal__day[data-sel], [data-theme='dark'] .v-cal__day[data-edge] { color: #0c0d0e; }
+.v-cal__day[data-sel]::before, .v-cal__day[data-edge]::before { inset: 2px; opacity: 1; transform: scale(1); background: var(--accent); box-shadow: none; animation: v-daypop var(--d3) var(--ease-spring); }
+@keyframes v-daypop { from { transform: scale(0.6); } to { transform: scale(1); } }
+.v-cal__day[data-sel]:hover::before { background: var(--accent-ink); }
+/* range band: continuous across cells */
+.v-cal__day[data-in] { color: var(--accent-ink); }
+.v-cal__day[data-in]::before { inset: 2px 0; opacity: 1; transform: none; background: var(--accent-10); box-shadow: none; }
+.v-cal__day[data-in][data-edge] { color: #fff; }
+[data-theme='dark'] .v-cal__day[data-in][data-edge] { color: #0c0d0e; }
+.v-cal__day[data-edge]::before { inset: 2px; background: var(--accent); }
+.v-cal__day[data-edge='start']::after, .v-cal__day[data-edge='end']::after { content: ''; position: absolute; top: 2px; bottom: 2px; width: 50%; background: var(--accent-10); z-index: -2; }
+.v-cal__day[data-edge='start']::after { right: 0; } .v-cal__day[data-edge='end']::after { left: 0; }
+
+.v-cal__pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; animation: v-in var(--d3) var(--ease); min-height: 220px; align-content: center; }
+.v-cal__pick button { height: 52px; border: 1px solid transparent; background: none; font: 14px var(--mono); color: var(--ink); cursor: pointer; position: relative; transition: background-color var(--d2), border-color var(--d2), transform var(--d3) var(--ease-spring), color var(--d2); }
+.v-cal__pick button:hover { background: var(--accent-10); border-color: var(--accent); transform: scale(1.04); }
+.v-cal__pick button[data-today] { border-color: var(--g-300); } .v-cal__pick button[data-sel] { background: var(--accent); color: #fff; border-color: var(--accent); }
+[data-theme='dark'] .v-cal__pick button[data-sel] { color: #0c0d0e; }
+.v-cal__foot { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: var(--line-soft); }
+
+.v-rangepop { display: flex; }
+.v-rangepop__presets { display: flex; flex-direction: column; gap: 2px; padding: 12px 8px 12px 12px; border-right: var(--line-soft); width: 148px; background: var(--g-50); }
+.v-rangepop__presets .v-label { padding: 2px 8px 8px; }
+.v-rangepop__presets button { text-align: left; border: 0; background: none; padding: 7px 10px; font: 13.5px var(--sans); color: var(--g-600); cursor: pointer; position: relative; transition: background-color var(--d1), color var(--d1), padding var(--d3) var(--ease); }
+.v-rangepop__presets button::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); transform: scaleY(0); transition: transform var(--d3) var(--ease); }
+.v-rangepop__presets button:hover { background: var(--accent-10); color: var(--ink); padding-left: 14px; } .v-rangepop__presets button:hover::before, .v-rangepop__presets button[data-on]::before { transform: scaleY(1); }
+.v-rangepop__presets button[data-on] { color: var(--accent-ink); background: var(--accent-10); }
+.v-rangepop__clear { margin-top: auto; color: var(--red-ink) !important; }
+.v-datepicker { position: relative; }
+
+/* ==========================================================================
+   TIME FIELD
+   ========================================================================== */
+.v-time__segs { flex: 1; display: flex; align-items: center; padding: 0 4px 0 8px; font: 500 14.5px var(--mono); }
+.v-time__segs b { color: var(--g-400); font-weight: 400; padding: 0 1px; }
+.v-time__seg { padding: 3px 5px; outline: none; cursor: default; caret-color: transparent; transition: background-color var(--d1), color var(--d1); }
+.v-time__seg:hover { background: var(--accent-10); }
+.v-time__seg:focus { background: var(--accent); color: #fff; }
+[data-theme='dark'] .v-time__seg:focus { color: #0c0d0e; }
+.v-input.v-time { width: auto; display: inline-flex; min-width: 150px; }
+.v-timecols { display: flex; }
+.v-timecol { width: 64px; max-height: 232px; overflow: auto; padding: 4px; scrollbar-width: none; scroll-behavior: smooth; }
+.v-timecol::-webkit-scrollbar { display: none; }
+.v-timecol + .v-timecol { border-left: var(--line-soft); }
+.v-timecol button { display: block; width: 100%; height: 30px; border: 0; background: none; font: 14px var(--mono); color: var(--ink); cursor: pointer; transition: background-color var(--d1), color var(--d1), transform var(--d2) var(--ease); }
+.v-timecol button:hover { background: var(--accent-10); transform: translateX(2px); }
+.v-timecol button[data-on] { background: var(--accent); color: #fff; }
+[data-theme='dark'] .v-timecol button[data-on] { color: #0c0d0e; }

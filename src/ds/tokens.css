@@ -1,0 +1,177 @@
+/* ==========================================================================
+   VELLUM · tokens
+   Ink on paper. Square corners. 1px lines. One accent at a time.
+
+   Every accent is generated in OKLCH at the SAME lightness and chroma as the
+   original cyan (#4d8b96 → oklch(.60 .066 210)); only the hue angle moves.
+   That keeps all twelve accents at identical saturation + brightness.
+   ========================================================================== */
+
+:root {
+  /* ---- neutrals (light) ---- */
+  --paper: #ffffff;
+  --ink: #141414;
+  --g-800: #2e2e2e;
+  --g-600: #5c5c5c;
+  --g-500: #7a7a7a;
+  --g-400: #9c9c9c;
+  --g-300: #c4c4c4;
+  --g-200: #dedede;
+  --g-100: #efefef;
+  --g-50: #f7f7f7;
+  --scrim: rgba(20, 20, 20, 0.38);
+
+  /* ---- colour engine ---- */
+  --accent-l: 0.6;      /* fill lightness     */
+  --accent-ink-l: 0.465; /* text-on-paper     */
+  --accent-c: 0.066;    /* chroma — constant across all hues */
+  --h: 210;             /* hue — set by [data-accent] */
+
+  /* ---- type ---- */
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+
+  /* ---- lines ---- */
+  --line: 1px solid var(--ink);
+  --line-soft: 1px solid var(--g-300);
+
+  /* ---- motion ---- */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);        /* default out        */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);  /* travelling things  */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* tiny overshoot   */
+  --d1: 120ms;
+  --d2: 200ms;
+  --d3: 320ms;
+  --d4: 520ms;
+
+  /* ---- elevation: no blur, just offset ink ---- */
+  --lift-1: 2px 2px 0 var(--ink);
+  --lift-2: 4px 4px 0 var(--ink);
+  --float: 0 12px 32px -8px rgba(20, 20, 20, 0.22), 0 2px 6px rgba(20, 20, 20, 0.08);
+
+  --z-top: 50; --z-pop: 1000; --z-modal: 900; --z-toast: 1200; --z-tip: 1300;
+  color-scheme: light;
+}
+
+/* ---- dark paper ---- */
+[data-theme='dark'] {
+  --paper: #121314;
+  --ink: #efefef;
+  --g-800: #d6d6d6;
+  --g-600: #a9aaab;
+  --g-500: #8c8d8e;
+  --g-400: #6a6b6c;
+  --g-300: #46484a;
+  --g-200: #313335;
+  --g-100: #232426;
+  --g-50: #1a1b1c;
+  --scrim: rgba(0, 0, 0, 0.6);
+  --accent-l: 0.72;
+  --accent-ink-l: 0.8;
+  --float: 0 16px 40px -8px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+/* ---- hue table: twelve accents ---- */
+[data-accent='rose']   { --h: 5; }
+[data-accent='clay']   { --h: 40; }
+[data-accent='amber']  { --h: 72; }
+[data-accent='olive']  { --h: 112; }
+[data-accent='green']  { --h: 148; }
+[data-accent='jade']   { --h: 172; }
+[data-accent='teal']   { --h: 192; }
+[data-accent='cyan']   { --h: 210; }
+[data-accent='azure']  { --h: 236; }
+[data-accent='blue']   { --h: 259; }
+[data-accent='violet'] { --h: 286; }
+[data-accent='plum']   { --h: 322; }
+
+/* ---- tone: per-component colour override (accent names + semantic) ---- */
+[data-tone] { --tc: initial; --th: initial; }
+[data-tone='accent'] { --th: var(--h); }
+[data-tone='rose']   { --th: 5; }
+[data-tone='clay']   { --th: 40; }
+[data-tone='amber']  { --th: 72; }
+[data-tone='olive']  { --th: 112; }
+[data-tone='jade']   { --th: 172; }
+[data-tone='teal']   { --th: 192; }
+[data-tone='cyan']   { --th: 210; }
+[data-tone='azure']  { --th: 236; }
+[data-tone='blue']   { --th: 259; }
+[data-tone='violet'] { --th: 286; }
+[data-tone='plum']   { --th: 322; }
+[data-tone='green']  { --th: 148; --tc: 0.072; }
+[data-tone='red']    { --th: 22;  --tc: 0.1; }
+[data-tone='warn']   { --th: 75;  --tc: 0.085; }
+
+/* Derived colours are declared on every element that can change an input
+   (hue, theme or tone) so that var() resolves against the right values. */
+:root,
+[data-theme],
+[data-accent],
+[data-tone] {
+  --accent: oklch(var(--accent-l) var(--accent-c) var(--h));
+  --accent-ink: oklch(var(--accent-ink-l) calc(var(--accent-c) - 0.008) var(--h));
+  --accent-tint: color-mix(in oklab, var(--accent) 10%, var(--paper));
+  --accent-10: color-mix(in oklab, var(--accent) 10%, transparent);
+  --accent-20: color-mix(in oklab, var(--accent) 20%, transparent);
+  --accent-40: color-mix(in oklab, var(--accent) 40%, transparent);
+
+  --green: oklch(var(--accent-l) 0.072 148);
+  --green-ink: oklch(var(--accent-ink-l) 0.068 148);
+  --green-10: color-mix(in oklab, var(--green) 12%, transparent);
+  --red: oklch(var(--accent-l) 0.1 22);
+  --red-ink: oklch(var(--accent-ink-l) 0.089 23);
+  --red-10: color-mix(in oklab, var(--red) 12%, transparent);
+  --warn: oklch(var(--accent-l) 0.085 75);
+  --warn-ink: oklch(var(--accent-ink-l) 0.075 75);
+  --warn-10: color-mix(in oklab, var(--warn) 14%, transparent);
+
+  /* tone: what components actually read */
+  --t: oklch(var(--accent-l) var(--tc, var(--accent-c)) var(--th, var(--h)));
+  --t-ink: oklch(var(--accent-ink-l) calc(var(--tc, var(--accent-c)) - 0.008) var(--th, var(--h)));
+  --t-10: color-mix(in oklab, var(--t) 11%, transparent);
+  --t-20: color-mix(in oklab, var(--t) 20%, transparent);
+  --t-40: color-mix(in oklab, var(--t) 40%, transparent);
+  --t-tint: color-mix(in oklab, var(--t) 10%, var(--paper));
+}
+
+/* ==========================================================================
+   base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+* { border-radius: 0; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); background: var(--paper);
+  font: 15px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  transition: background var(--d3) var(--ease), color var(--d3) var(--ease);
+}
+h1, h2, h3, h4 { font-weight: 500; margin: 0; }
+p { margin: 0; }
+::selection { background: var(--accent-20); color: var(--ink); }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button { font: inherit; color: inherit; }
+a { color: var(--accent-ink); text-underline-offset: 3px; text-decoration-color: var(--accent-40); transition: text-decoration-color var(--d2) var(--ease); }
+a:hover { text-decoration-color: var(--accent); }
+code, kbd, samp { font-family: var(--mono); }
+
+* { scrollbar-width: thin; scrollbar-color: var(--g-300) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--g-300); border: 3px solid var(--paper); }
+::-webkit-scrollbar-thumb:hover { background: var(--g-400); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* type utilities */
+.v-sans { font-family: var(--sans); }
+.v-serif { font-family: var(--serif); }
+.v-mono { font-family: var(--mono); }
+.v-muted { color: var(--g-500); }
+.v-label { font: 500 11.5px/1.3 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--g-500); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
