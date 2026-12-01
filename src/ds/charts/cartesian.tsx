@@ -58,13 +58,13 @@ export function LineChart({ x, series, area, stacked, smooth, endLabels, title, 
               <g key={s.name} style={{ color: c }}>
                 {(area || stacked) && <path className="c-area" d={d + (base ? 'L' + base.map((p) => p.join(' ')).join('L') : `L${last[0]} ${y(Math.max(d0, 0))}L${pts[0][0]} ${y(Math.max(d0, 0))}`) + 'Z'} fill={c} style={{ opacity: stacked ? 0.55 : 0.1 }} />}
                 <path className="c-line" d={d} stroke={c} pathLength={1} style={{ animationDelay: `${vi * 90}ms` }} />
-                <circle className="c-dot" cx={last[0]} cy={last[1]} r={4} fill={c} />
+                <rect className="c-dot" x={last[0] - 4} y={last[1] - 4} width={8} height={8} fill={c} />
                 {endLabels && <text className="c-endlabel" x={last[0] + 10} y={last[1]} dy="0.32em">{s.name}</text>}
               </g>
             );
           })}
           {hi !== null && <g pointerEvents="none"><line className="c-cross" x1={px(hi)} x2={px(hi)} y1={M.t} y2={M.t + ih} />
-            {vis.map(({ s, i }, vi) => <circle key={s.name} className="c-dot c-dot--hi" cx={px(hi)} cy={y(stackedVals ? stackedVals[vi][hi][1] : s.data[hi])} r={4.5} fill={colorOf(s, i)} />)}</g>}
+            {vis.map(({ s, i }, vi) => <rect key={s.name} className="c-dot c-dot--hi" x={px(hi) - 4.5} y={(y(stackedVals ? stackedVals[vi][hi][1] : s.data[hi])) - 4.5} width={9} height={9} fill={colorOf(s, i)} />)}</g>}
           <rect x={M.l} y={M.t} width={iw} height={ih} fill="transparent" onPointerMove={move} onPointerLeave={() => { setHi(null); setTip(null); }} />
         </svg>
       )}
@@ -128,8 +128,8 @@ export function BarChart({ categories, series, orientation = 'vertical', stacked
               <g key={key} onPointerMove={tipFor} onPointerLeave={() => setHov(null)} style={{ opacity: dim, transition: 'opacity var(--d2) var(--ease)' }}>
                 {lollipop ? (
                   <>
-                    <line stroke={c} strokeWidth={2} strokeLinecap="round" className={vertical ? 'c-bar c-bar--v' : 'c-bar c-bar--h'} style={{ animationDelay: `${ci * 30}ms` }} x1={vertical ? r.x + r.w / 2 : zero} x2={vertical ? r.x + r.w / 2 : r.x + (r.up ? r.w : 0)} y1={vertical ? zero : r.y + r.h / 2} y2={vertical ? r.y + (r.up ? 0 : r.h) : r.y + r.h / 2} />
-                    <circle className="c-dot" fill={c} r={5} cx={vertical ? r.x + r.w / 2 : r.x + (r.up ? r.w : 0)} cy={vertical ? r.y + (r.up ? 0 : r.h) : r.y + r.h / 2} />
+                    <line stroke={c} strokeWidth={2} strokeLinecap="butt" className={vertical ? 'c-bar c-bar--v' : 'c-bar c-bar--h'} style={{ animationDelay: `${ci * 30}ms` }} x1={vertical ? r.x + r.w / 2 : zero} x2={vertical ? r.x + r.w / 2 : r.x + (r.up ? r.w : 0)} y1={vertical ? zero : r.y + r.h / 2} y2={vertical ? r.y + (r.up ? 0 : r.h) : r.y + r.h / 2} />
+                    <rect className="c-dot" fill={c} width={10} height={10} x={(vertical ? r.x + r.w / 2 : r.x + (r.up ? r.w : 0)) - 5} y={(vertical ? r.y + (r.up ? 0 : r.h) : r.y + r.h / 2) - 5} />
                   </>
                 ) : (
                   <path className={cx('c-bar', vertical ? 'c-bar--v' : 'c-bar--h')} d={barPath(r.x, r.y, r.w, r.h, 4, end)} fill={c} style={{ animationDelay: `${ci * 30 + si * 40}ms` }} />
@@ -182,7 +182,7 @@ export function ScatterChart({ series, xTitle, yTitle, bubble, title, subtitle, 
           {niceTicks(x0, x1).map((t) => <g key={t}><line className="c-grid c-grid--v" x1={sx(t)} x2={sx(t)} y1={M.t} y2={M.t + ih} /><text className="c-tick" x={sx(t)} y={M.t + ih + 16} textAnchor="middle">{fmt(t, true)}</text></g>)}
           {xTitle && <text className="c-axtitle" x={M.l + iw / 2} y={height - 4} textAnchor="middle">{xTitle}</text>}
           {yTitle && <text className="c-axtitle" transform={`translate(12 ${M.t + ih / 2}) rotate(-90)`} textAnchor="middle">{yTitle}</text>}
-          {flat.map((f, i) => <circle key={f.key} className="c-pt" cx={sx(f.p.x)} cy={sy(f.p.y)} r={rad(f.p) + (near === f.key ? 2 : 0)} fill={colorOf({ name: '', data: [], color: f.s.color }, f.si)} style={{ opacity: bubble ? 0.62 : 1, animationDelay: `${Math.min(i * 8, 400)}ms` }} />)}
+          {flat.map((f, i) => <rect key={f.key} className="c-pt" x={sx(f.p.x) - (rad(f.p) + (near === f.key ? 2 : 0))} y={sy(f.p.y) - (rad(f.p) + (near === f.key ? 2 : 0))} width={(rad(f.p) + (near === f.key ? 2 : 0)) * 2} height={(rad(f.p) + (near === f.key ? 2 : 0)) * 2} fill={colorOf({ name: '', data: [], color: f.s.color }, f.si)} style={{ opacity: bubble ? 0.62 : 1, animationDelay: `${Math.min(i * 8, 400)}ms` }} />)}
           <rect x={M.l} y={M.t} width={iw} height={ih} fill="transparent" onPointerMove={move} onPointerLeave={() => { setNear(null); setTip(null); }} />
         </svg>
       )}
@@ -200,14 +200,14 @@ export function WaterfallChart({ steps, title, subtitle, height = 280, className
   const y = linear(d0, d1, M.t + ih, M.t); const band = iw / bars.length; const bt = Math.min(36, band * 0.62);
   return (
     <ChartFrame title={title} subtitle={subtitle} className={className} footer={footer}
-      legend={<Legend items={[{ name: 'Increase', color: 'var(--accent)' }, { name: 'Decrease', color: 'var(--s2)' }, { name: 'Total', color: 'var(--ink)' }]} />}
+      legend={<Legend items={[{ name: 'Increase', color: 'var(--accent)' }, { name: 'Decrease', color: 'var(--red)' }, { name: 'Total', color: 'var(--ink)' }]} />}
       table={{ columns: ['Step', 'Change', 'Running total'], rows: bars.map((b) => [b.label, b.total ? '—' : b.value, b.to]) }}>
       {box(
         <svg width={width} height={height} className="c-svg">
           <YGrid ticks={niceTicks(d0, d1)} y={y} w={iw} fmtY={yFormat} /><line className="c-axis" x1={M.l} x2={M.l + iw} y1={y(0)} y2={y(0)} />
           {bars.map((b, i) => {
             const x = M.l + band * i + (band - bt) / 2; const top = Math.min(y(b.from), y(b.to)), h = Math.abs(y(b.from) - y(b.to));
-            const c = b.total ? 'var(--ink)' : b.value >= 0 ? 'var(--accent)' : 'var(--s2)';
+            const c = b.total ? 'var(--ink)' : b.value >= 0 ? 'var(--accent)' : 'var(--red)';
             return (
               <g key={i} onPointerMove={(e) => { const [mx, my] = rel(e); setTip({ x: mx, y: my - 14, title: b.label, rows: [{ color: c, name: b.total ? 'Total' : b.value >= 0 ? 'Increase' : 'Decrease', value: (b.total ? '' : b.value > 0 ? '+' : '') + fmt(b.total ? b.to : b.value) }] }); }}>
                 {i < bars.length - 1 && <line className="c-conn" x1={x + bt} x2={x + band} y1={y(b.to)} y2={y(b.to)} />}
@@ -241,7 +241,7 @@ export function CandlestickChart({ data, title, subtitle, height = 300, classNam
             return (
               <g key={i} onPointerMove={(e) => { const [mx, my] = rel(e); setTip({ x: mx, y: my - 14, title: d.label, rows: [{ name: 'Open', value: fmt(d.o) }, { name: 'High', value: fmt(d.h) }, { name: 'Low', value: fmt(d.l) }, { color: c, name: 'Close', value: fmt(d.c) }] }); }}>
                 <line className="c-wick" x1={cx0} x2={cx0} y1={y(d.h)} y2={y(d.l)} stroke={c} />
-                <rect className="c-bar c-bar--v" x={cx0 - bt / 2} y={y(Math.max(d.o, d.c))} width={bt} height={Math.max(2, Math.abs(y(d.o) - y(d.c)))} rx={2} fill={up ? c : 'var(--paper)'} stroke={c} strokeWidth={1.5} style={{ animationDelay: `${i * 20}ms` }} />
+                <rect className="c-bar c-bar--v" x={cx0 - bt / 2} y={y(Math.max(d.o, d.c))} width={bt} height={Math.max(2, Math.abs(y(d.o) - y(d.c)))} fill={up ? c : 'var(--paper)'} stroke={c} strokeWidth={1.5} style={{ animationDelay: `${i * 20}ms` }} />
                 {i % step === 0 && <text className="c-tick" x={cx0} y={height - 8} textAnchor="middle">{d.label}</text>}
               </g>
             );
@@ -270,7 +270,7 @@ export function BoxPlot({ data, title, subtitle, height = 280, className, footer
               <g key={i} onPointerMove={(e) => { const [mx, my] = rel(e); setTip({ x: mx, y: my - 14, title: d.label, rows: [['Max', d.max], ['Q3', d.q3], ['Median', d.med], ['Q1', d.q1], ['Min', d.min]].map(([n, v]) => ({ name: n as string, value: fmt(v as number) })) }); }}>
                 <line className="c-wick" x1={c0} x2={c0} y1={y(d.max)} y2={y(d.min)} stroke="var(--g-500)" />
                 <line className="c-wick" x1={c0 - bw / 4} x2={c0 + bw / 4} y1={y(d.max)} y2={y(d.max)} stroke="var(--g-500)" /><line className="c-wick" x1={c0 - bw / 4} x2={c0 + bw / 4} y1={y(d.min)} y2={y(d.min)} stroke="var(--g-500)" />
-                <rect className="c-bar c-bar--v" x={c0 - bw / 2} y={y(d.q3)} width={bw} height={y(d.q1) - y(d.q3)} rx={3} fill={c} style={{ opacity: 0.22, animationDelay: `${i * 40}ms` }} stroke={c} strokeWidth={1.5} />
+                <rect className="c-bar c-bar--v" x={c0 - bw / 2} y={y(d.q3)} width={bw} height={y(d.q1) - y(d.q3)} fill={c} style={{ opacity: 0.22, animationDelay: `${i * 40}ms` }} stroke={c} strokeWidth={1.5} />
                 <line stroke="var(--ink)" strokeWidth={2} x1={c0 - bw / 2} x2={c0 + bw / 2} y1={y(d.med)} y2={y(d.med)} />
                 <text className="c-tick" x={c0} y={height - 8} textAnchor="middle">{d.label}</text>
               </g>

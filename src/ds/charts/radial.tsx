@@ -53,7 +53,7 @@ export function RadarChart({ axes, series, max, title, subtitle, height = 320, c
             return (
               <g key={s.name} style={{ opacity: hov && !on ? 0.35 : 1, transition: 'opacity var(--d2)' }} onPointerMove={(e) => { const [mx, my] = rel(e); setHov(s.name); setTip({ x: mx, y: my - 14, title: s.name, rows: axes.map((a, k) => ({ name: a, value: fmt(s.data[k]) })) }); }} onPointerLeave={() => setHov(null)}>
                 <polygon className="c-radar" points={pts.map((p) => p.join(',')).join(' ')} fill={c} stroke={c} style={{ animationDelay: `${si * 100}ms` }} />
-                {pts.map((p, i) => <circle key={i} className="c-dot" cx={p[0]} cy={p[1]} r={3.5} fill={c} />)}
+                {pts.map((p, i) => <rect key={i} className="c-dot" x={p[0] - 3.5} y={p[1] - 3.5} width={7} height={7} fill={c} />)}
               </g>
             );
           })}

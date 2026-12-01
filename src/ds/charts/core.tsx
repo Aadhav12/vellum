@@ -48,7 +48,7 @@ export function linePath(pts: Array<[number, number]>, smooth = false) {
 }
 /** Rect with only the data-end rounded (r px), square at the baseline. */
 export function barPath(x: number, y: number, w: number, h: number, r: number, end: 'top' | 'bottom' | 'left' | 'right' | 'none') {
-  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  r = 0; // square system: no rounded data-ends
   if (end === 'none' || r === 0) return `M${x} ${y}h${w}v${h}h${-w}z`;
   if (end === 'top') return `M${x} ${y + h}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h}z`;
   if (end === 'bottom') return `M${x} ${y}V${y + h - r}Q${x} ${y + h} ${x + r} ${y + h}H${x + w - r}Q${x + w} ${y + h} ${x + w} ${y + h - r}V${y}z`;
@@ -116,6 +116,7 @@ export function ChartFrame({ title, subtitle, legend, table, actions, children, 
             <button type="button" className="c-viewtoggle" aria-pressed={view === 'table'} onClick={() => setView(view === 'chart' ? 'table' : 'chart')} title="Toggle table view"><Icon name={view === 'chart' ? 'list' : 'grid'} size={14} />{view === 'chart' ? 'Table' : 'Chart'}</button>)}</div>
         </figcaption>
       )}
+      <div className="c-frame__in">
       {legend && <div className="c-frame__legend">{legend}</div>}
       <div className="c-frame__body">
         <div className="c-view" data-on={view === 'chart' || undefined} aria-hidden={view !== 'chart'}>{children}</div>
@@ -124,6 +125,7 @@ export function ChartFrame({ title, subtitle, legend, table, actions, children, 
             <tbody>{table.rows.map((r, i) => <tr key={i}>{r.map((v, j) => <td key={j} className={j ? 'is-num' : undefined}>{typeof v === 'number' ? fmt(v) : v}</td>)}</tr>)}</tbody></table></div>)}
       </div>
       {footer && <div className="c-frame__foot">{footer}</div>}
+      </div>
     </figure>
   );
 }

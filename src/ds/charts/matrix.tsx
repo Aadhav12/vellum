@@ -90,7 +90,7 @@ export function Treemap({ data, title, subtitle, height = 300, className, footer
         <svg width={width} height={height} className="c-svg">
           {cells.map((c, i) => { const col = seriesColor(order.indexOf(c.name)); const fits = c.w > 70 && c.h > 40; return (
             <g key={c.name} style={{ opacity: hov && hov !== c.name ? 0.6 : 1, transition: 'opacity var(--d2)' }} onPointerMove={(e) => { const [mx, my] = rel(e); setHov(c.name); setTip({ x: mx, y: my - 14, title: c.name, rows: [{ color: col, name: 'value', value: fmt(c.value) }, { name: 'share', value: ((c.value / total) * 100).toFixed(1) + '%' }] }); }} onPointerLeave={() => setHov(null)}>
-              <rect className="c-tm" x={c.x + 1} y={c.y + 1} width={Math.max(0, c.w - 2)} height={Math.max(0, c.h - 2)} rx={4} fill={col} style={{ animationDelay: `${i * 40}ms` }} />
+              <rect className="c-tm" x={c.x + 1} y={c.y + 1} width={Math.max(0, c.w - 2)} height={Math.max(0, c.h - 2)} fill={col} style={{ animationDelay: `${i * 40}ms` }} />
               {fits && <><text className="c-tmlabel" x={c.x + 10} y={c.y + 22}>{c.name}</text><text className="c-tmlabel c-tmlabel--s" x={c.x + 10} y={c.y + 38}>{fmt(c.value, true)}</text></>}
             </g>); })}
         </svg>

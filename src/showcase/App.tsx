@@ -424,21 +424,19 @@ function ChartsSec() {
         <FunnelChart title="Path completion" subtitle="Learners reaching each node" stages={[{ name: 'Warm-up', value: 1000 }, { name: 'Introduce', value: 820 }, { name: 'Flashcards', value: 610 }, { name: 'Reading', value: 430 }, { name: 'Set test', value: 280 }]} />
         <CandlestickChart title="Daily score range" subtitle="Open · high · low · close, hollow = down" data={candles} />
         <BoxPlot title="Score spread by set" data={[1, 2, 3, 4, 5].map((n) => ({ label: 'Set ' + n, min: 40 + n * 2, q1: 55 + n * 3, med: 68 + n * 2, q3: 80 + n, max: 94 + (n % 3) }))} />
-        <div className="c-frame" style={{ border: 'var(--line-soft)', padding: '16px 18px' }}>
-          <h4 style={{ font: '500 15px var(--sans)', marginBottom: 16 }}>Gauges, rings &amp; bullets</h4>
+        <Card title="Gauges, rings & bullets">
           <div className="sc-row" style={{ gap: 28, alignItems: 'flex-end' }}>
             <Gauge value={72} label="health" bands={[{ to: 40, color: 'var(--red)' }, { to: 70, color: 'var(--warn)' }, { to: 100, color: 'var(--green)' }]} format={(n) => n + '%'} size={200} />
             <RadialProgress value={64} label="set 4" />
             <RadialProgress value={91} label="passed" color="var(--green)" size={96} stroke={8} />
           </div>
           <div className="sc-stack" style={{ marginTop: 22 }}><BulletChart label="Daily goal" value={32} target={40} ranges={[20, 40, 50]} /><BulletChart label="Streak" value={6} target={10} ranges={[4, 8, 12]} /></div>
-        </div>
-        <div className="c-frame" style={{ border: 'var(--line-soft)', padding: '16px 18px' }}>
-          <h4 style={{ font: '500 15px var(--sans)', marginBottom: 14 }}>Rank list</h4>
+        </Card>
+        <Card title="Rank list &amp; segmented bar">
           <RankList items={[{ name: 'Grafiken', value: 94 }, { name: 'Veränderungen', value: 81 }, { name: 'Darstellen', value: 66 }, { name: 'Gesellschaft', value: 52 }, { name: 'Umwelt', value: 31 }]} format={(n) => n + '%'} />
-          <h4 style={{ font: '500 15px var(--sans)', margin: '22px 0 12px' }}>Tall segmented bar</h4>
+          <div className="v-label" style={{ margin: '22px 0 10px' }}>Tall segmented bar</div>
           <SegmentedBar tall parts={[{ name: 'Verben', value: 46 }, { name: 'Nomen', value: 31 }, { name: 'Adjektive', value: 15 }, { name: 'Other', value: 8 }]} format={(n) => n + '%'} />
-        </div>
+        </Card>
       </div>
     </Section>
   );

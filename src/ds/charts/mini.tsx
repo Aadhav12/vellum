@@ -12,11 +12,11 @@ export function Sparkline({ data, width = 120, height = 32, bars, color = 'var(-
   const [h, setH] = useState<number | null>(null);
   return (
     <svg className="c-spark" width={width} height={height} role="img" aria-label={`Trend: ${data.join(', ')}`} onPointerLeave={() => setH(null)} onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setH(Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left - p) / (width - p * 2)) * (n - 1))))); }}>
-      {bars ? data.map((v, i) => { const bw = Math.max(2, (width - p * 2) / n - 2); return <rect key={i} className="c-bar c-bar--v" x={x(i) - bw / 2} y={y(v)} width={bw} height={height - p - y(v)} rx={1.5} fill={i === n - 1 || h === i ? color : 'var(--g-300)'} />; }) : (
+      {bars ? data.map((v, i) => { const bw = Math.max(2, (width - p * 2) / n - 2); return <rect key={i} className="c-bar c-bar--v" x={x(i) - bw / 2} y={y(v)} width={bw} height={height - p - y(v)} fill={i === n - 1 || h === i ? color : 'var(--g-300)'} />; }) : (
         <>
           {area && <path d={linePath(pts) + `L${pts[n - 1][0]} ${height}L${pts[0][0]} ${height}Z`} fill={color} opacity={0.1} />}
           <path className="c-line" pathLength={1} d={linePath(pts)} stroke={color} />
-          <circle className="c-dot" cx={pts[h ?? n - 1][0]} cy={pts[h ?? n - 1][1]} r={3.2} fill={color} />
+          <rect className="c-dot" x={pts[h ?? n - 1][0] - 3.5} y={pts[h ?? n - 1][1] - 3.5} width={7} height={7} fill={color} />
         </>)}
       {h !== null && <title>{fmt(data[h])}</title>}
     </svg>
