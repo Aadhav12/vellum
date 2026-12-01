@@ -1,3 +1,4 @@
+import { AvailabilityGrid, Clock, Countdown, DateTimePicker, DigitalClock, DurationInput, EventCalendar, Gantt, RelativeTime, Stopwatch, Timer, WeekStrip, type CalEvent } from '../ds';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Accordion, AreaChart, BarChart, BoxPlot, BubbleChart, BulletChart, CalendarHeatmap, CandlestickChart, DonutChart, FunnelChart, Gauge, Heatmap, Histogram, LineChart, PieChart, RadarChart, RadialProgress, RankList, ScatterChart, SegmentedBar, Sparkline, StatTile, Treemap, WaterfallChart, Alert, AnimatedNumber, Avatar, AvatarGroup, Badge, Breadcrumb, Button, ButtonGroup, Calendar, Card, Checkbox, Chip, Choice, ChoiceList, Combobox, CommandPalette, ContinueBar,
@@ -7,7 +8,7 @@ import {
 } from '../ds';
 
 const ACCENTS: Array<[Tone, number]> = [['rose', 5], ['red', 22], ['clay', 40], ['orange', 55], ['amber', 72], ['yellow', 95], ['olive', 112], ['lime', 130], ['green', 148], ['jade', 172], ['teal', 192], ['cyan', 210], ['sky', 224], ['azure', 236], ['blue', 259], ['indigo', 272], ['violet', 286], ['plum', 322], ['magenta', 345], ['slate', 255]];
-const SECTIONS = ['Foundations', 'Buttons', 'Inputs', 'Selects', 'Date & time', 'Choice controls', 'Sliders', 'Feedback', 'Overlays', 'Navigation', 'Data display', 'Charts', 'Path', 'In context'];
+const SECTIONS = ['Foundations', 'Buttons', 'Inputs', 'Selects', 'Date & time', 'Calendar & time', 'Choice controls', 'Sliders', 'Feedback', 'Overlays', 'Navigation', 'Data display', 'Charts', 'Path', 'In context'];
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
 
 function Section({ n, title, note, children }: { n: number; title: string; note?: string; children: ReactNode }) {
@@ -46,7 +47,7 @@ export function App() {
             <p>Vellum is a square, hairline-ruled React component system. Twenty accents share one lightness and chroma — pick any and every control re-tints, in light or dark.</p>
           </div>
           <Foundations accent={accent} setAccent={setAccent} />
-          <Buttons /><Inputs /><Selects /><DateTime /><Choices /><Sliders /><Feedback /><Overlays openCmd={() => setCmd(true)} /><Navigation /><Data /><ChartsSec /><PathSec /><Context />
+          <Buttons /><Inputs /><Selects /><DateTime /><TimeSec /><Choices /><Sliders /><Feedback /><Overlays openCmd={() => setCmd(true)} /><Navigation /><Data /><ChartsSec /><PathSec /><Context />
           <div className="sc-foot">Vellum · React 18 · zero runtime dependencies · all motion respects prefers-reduced-motion</div>
         </main>
       </div>
@@ -204,7 +205,7 @@ function Choices() {
   const all = kids.every(Boolean), some = kids.some(Boolean);
   const [view, setView] = useState('week'); const [f, setF] = useState(['Verben']);
   return (
-    <Section n={6} title="Choice controls">
+    <Section n={7} title="Choice controls">
       <div className="sc-grid g3">
         <Demo className="sc-stack"><span className="v-label">Checkbox</span>
           <Checkbox label="Accept terms" checked={a} onChange={(e) => setA(e.target.checked)} />
@@ -237,7 +238,7 @@ function Choices() {
 function Sliders() {
   const [v, setV] = useState(40); const [rg, setRg] = useState<[number, number]>([20, 70]);
   return (
-    <Section n={7} title="Sliders">
+    <Section n={8} title="Sliders">
       <div className="sc-grid g2"><Demo><Slider value={v} onChange={setV} marks={[0, 25, 50, 75, 100].map((n) => ({ value: n, label: n }))} format={(n) => n + '%'} /><Slider defaultValue={6} min={0} max={10} step={1} tone="violet" marks={[0, 5, 10]} /></Demo>
         <Demo><Slider value={rg} onChange={setRg} tone="rose" format={(n) => '$' + n} /><Slider defaultValue={30} disabled /></Demo></div>
     </Section>
@@ -249,7 +250,7 @@ function Feedback() {
   const [n, setN] = useState(1240); const [al, setAl] = useState(true);
   const ticks: TickState[] = ['ok', 'ok', 'bad', 'ok', 'ok', 'ok', 'bad', 'ok', 'cur', undefined, undefined, undefined, undefined, undefined, undefined, undefined];
   return (
-    <Section n={8} title="Feedback">
+    <Section n={9} title="Feedback">
       <div className="sc-grid g2">
         <Demo className="sc-stack">
           <Alert title="Heads up">Review sessions are inserted after sets 3, 7 and 16.</Alert>
@@ -274,7 +275,7 @@ function Feedback() {
 function Overlays({ openCmd }: { openCmd: () => void }) {
   const [m, setM] = useState(false); const [dr, setDr] = useState(false); const toast = useToast();
   return (
-    <Section n={9} title="Overlays" note="all exit with the same easing they enter with">
+    <Section n={10} title="Overlays" note="all exit with the same easing they enter with">
       <div className="sc-grid g2">
         <Demo><span className="v-label">Tooltip — hover or focus</span>
           <Row>{(['top', 'right', 'bottom', 'left'] as const).map((p) => <Tooltip key={p} label={`Placed ${p}`} placement={p}><Button size="sm">{p}</Button></Tooltip>)}<Tooltip label="Save changes" shortcut="⌘S"><IconButton icon="download" label="Save" variant="outline" /></Tooltip></Row>
@@ -304,7 +305,7 @@ function Overlays({ openCmd }: { openCmd: () => void }) {
 function Navigation() {
   const [pg, setPg] = useState(4); const [step, setStep] = useState(1);
   return (
-    <Section n={10} title="Navigation">
+    <Section n={11} title="Navigation">
       <div className="sc-grid g2">
         <Demo className="sc-stack">
           <Tabs items={[{ value: 'a', label: 'Overview', icon: 'home', panel: <p className="v-muted">Panels cross-fade up on change.</p> }, { value: 'b', label: 'Words', count: 160, panel: <p className="v-muted">160 words across 8 sets.</p> }, { value: 'c', label: 'History', panel: <p className="v-muted">Three attempts.</p> }, { value: 'd', label: 'Locked', disabled: true }]} />
@@ -326,7 +327,7 @@ function Navigation() {
 function Data() {
   const rows = [{ id: 1, w: 'die Zunahme', m: 'increase', s: 98, st: 'mastered' }, { id: 2, w: 'der Rückgang', m: 'decline, fall', s: 71, st: 'familiar' }, { id: 3, w: 'wachsen', m: 'to grow', s: 64, st: 'learning' }, { id: 4, w: 'sinken', m: 'to sink', s: 42, st: 'new' }];
   return (
-    <Section n={11} title="Data display">
+    <Section n={12} title="Data display">
       <div className="sc-grid g2">
         <Demo><Table selectable caption="Words · Set 1" missing={(r) => r.s < 50} columns={[{ key: 'w', header: 'Word', serif: true, sortBy: (r) => r.w }, { key: 'm', header: 'Meaning' }, { key: 's', header: 'Score', mono: true, sortBy: (r) => r.s, align: 'right' }, { key: 'st', header: 'Status', render: (r) => <Tag tone={r.s > 90 ? 'green' : r.s < 50 ? 'red' : 'accent'}>{r.st}</Tag> }]} rows={rows} /></Demo>
         <Demo className="sc-stack">
@@ -344,7 +345,7 @@ function Data() {
 /* --------------------------------------------------------------------- 12 */
 function PathSec() {
   return (
-    <Section n={13} title="Path" note="square nodes · filled = done · outline = current · hatched = review · dashed = locked">
+    <Section n={14} title="Path" note="square nodes · filled = done · outline = current · hatched = review · dashed = locked">
       <div className="sc-grid" style={{ gridTemplateColumns: 'minmax(0,1fr) 300px', alignItems: 'start' }}>
         <Card style={{ padding: 0 }}><div style={{ padding: 16 }}>
           <ContinueBar title="Recheck · Zunahme und Abnahme" />
@@ -371,7 +372,7 @@ function Context() {
   const check = () => { if (res !== null) { setRes(null); setAns(''); setI((n) => n + 1); ref.current?.focus(); return; } setRes(ans.trim().toLowerCase() === 'to increase'); };
   const items: TickState[] = Array.from({ length: 12 }, (_, k) => (k < i ? 'ok' : k === i ? 'cur' : undefined));
   return (
-    <Section n={14} title="In context" note="a flashcard assembled from the parts above">
+    <Section n={15} title="In context" note="a flashcard assembled from the parts above">
       <Card className="sc-phone" title="Flashcards" meta={`${Math.min(i + 1, 12)} / 12`} style={{ maxWidth: 520 }}>
         <Row><Tag solid>Round 2</Tag><span className="v-mono v-muted" style={{ fontSize: 12.5 }}>timer: word appears → first key</span></Row>
         <div style={{ margin: '12px 0 16px' }}><Ticks items={items} /></div>
@@ -397,7 +398,7 @@ function ChartsSec() {
   const scatter = (n: number, ox: number, oy: number) => Array.from({ length: n }, (_, i) => ({ x: ox + r() * 40, y: oy + r() * 40 + i * 0.4, r: 5 + r() * 40, label: 'word ' + (i + 1) }));
   const candles = Array.from({ length: 28 }, (_, i) => { const o = 100 + Math.sin(i / 3) * 12 + i * 0.6; const c = o + (r() - 0.45) * 10; return { label: 'D' + (i + 1), o, c, h: Math.max(o, c) + r() * 5, l: Math.min(o, c) - r() * 5 }; });
   return (
-    <Section n={12} title="Charts" note="svg · zero dependencies · hover, legend toggle, table view on every chart">
+    <Section n={13} title="Charts" note="svg · zero dependencies · hover, legend toggle, table view on every chart">
       <div className="sc-grid g4">
         <StatTile label="Words learned" value="1,284" delta="12%" up trend={[3, 5, 4, 8, 9, 8, 12, 14, 13, 17, 19, 22]} hint="vs last month" />
         <StatTile label="Avg first key" value="0.82 s" delta="0.1 s" up={false} trend={[1.4, 1.3, 1.25, 1.1, 1.05, 0.98, 0.9, 0.88, 0.85, 0.82]} hint="lower is better" />
@@ -437,6 +438,41 @@ function ChartsSec() {
           <div className="v-label" style={{ margin: '22px 0 10px' }}>Tall segmented bar</div>
           <SegmentedBar tall parts={[{ name: 'Verben', value: 46 }, { name: 'Nomen', value: 31 }, { name: 'Adjektive', value: 15 }, { name: 'Other', value: 8 }]} format={(n) => n + '%'} />
         </Card>
+      </div>
+    </Section>
+  );
+}
+
+/* ---------------------------------------------------------- calendar & time */
+function TimeSec() {
+  const toast = useToast();
+  const at = (off: number, h: number, m = 0, len = 1) => { const d = new Date(); d.setDate(d.getDate() + off); d.setHours(h, m, 0, 0); const e = new Date(d); e.setHours(h + Math.floor(len), m + (len % 1) * 60); return [d, e] as const; };
+  const mk = (id: number, title: string, off: number, h: number, m: number, len: number, tone?: Tone, allDay?: boolean): CalEvent => { const [start, end] = at(off, h, m, len); return { id, title, start, end, tone, allDay }; };
+  const events: CalEvent[] = [
+    mk(1, 'Set 4 · warm-up', 0, 9, 0, 0.5), mk(2, 'Flashcards', 0, 9, 30, 1, 'green'), mk(3, 'Reading practice', 0, 14, 0, 1.5, 'violet'), mk(4, 'Recheck · Set 1', 1, 10, 0, 1, 'orange'),
+    mk(5, 'Set test', 2, 11, 0, 1, 'red'), mk(6, 'TestDaF mock', 5, 9, 0, 3, 'blue'), mk(7, 'Tandem call', 3, 18, 30, 1, 'teal'), mk(8, 'Vocab sprint', 3, 8, 0, 0.5), mk(9, 'Rest day', 4, 0, 0, 0, 'neutral', true),
+    mk(10, 'Leech drill', -2, 17, 0, 0.5, 'plum'), mk(11, 'Set 3 test', -4, 10, 0, 1, 'green'), mk(12, 'Grammar clinic', 8, 16, 0, 1, 'sky'), mk(13, 'Flashcards', 0, 20, 0, 0.5, 'green'),
+  ].map((e) => ({ ...e, tone: e.tone === 'neutral' ? undefined : e.tone }));
+  const d0 = new Date(); const dd = (o: number) => { const d = new Date(d0); d.setDate(d.getDate() + o); return d; };
+  const target = useRef(new Date(Date.now() + 1000 * 60 * 60 * 24 * 12 + 1000 * 60 * 187)).current;
+  const [dt, setDt] = useState<Date | null>(null); const [sel, setSel] = useState<Date>(new Date()); const [dur, setDur] = useState(5400);
+  const [slots, setSlots] = useState(['0-9', '0-10', '1-9', '1-10', '2-14', '2-15', '3-18']);
+  return (
+    <Section n={6} title="Calendar & time" note="event calendar · week strip · timers · clocks · gantt · availability">
+      <EventCalendar events={events} onEventClick={(e) => toast({ title: e.title, description: e.start.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) })} onCreate={(d) => toast({ title: 'Create event', description: d.toDateString(), tone: 'green' })} />
+      <div className="sc-grid g2" style={{ marginTop: 24 }}>
+        <Demo className="sc-stack"><span className="v-label">Week strip</span><WeekStrip value={sel} onChange={setSel} marked={(d) => d.getDate() % 3 === 0} />
+          <span className="v-label">Date + time in one picker</span><DateTimePicker value={dt} onChange={setDt} />
+          <span className="v-label">Duration</span><Row><DurationInput value={dur} onChange={setDur} /><span className="v-mono v-muted" style={{ fontSize: 12.5 }}>{dur} s</span></Row>
+          <span className="v-label">Relative time</span><Row><RelativeTime date={new Date(Date.now() - 1000 * 60 * 4)} /><RelativeTime date={new Date(Date.now() - 1000 * 3600 * 5)} /><RelativeTime date={dd(-3)} /><RelativeTime date={dd(9)} /></Row></Demo>
+        <Demo className="sc-stack"><span className="v-label">Countdown</span><Countdown to={target} label="TestDaF exam" /><div style={{ height: 6 }} />
+          <span className="v-label">Timer</span><Timer seconds={25 * 60} /></Demo>
+        <Demo><span className="v-label">Stopwatch</span><Stopwatch /></Demo>
+        <Demo><span className="v-label">Clocks</span><Row><Clock size={150} label="Local" /><Clock size={150} timeZone="Asia/Tokyo" label="Tokyo" seconds={false} /><div className="sc-stack" style={{ gap: 18 }}><DigitalClock label="Berlin" timeZone="Europe/Berlin" /><DigitalClock label="New York" timeZone="America/New_York" seconds={false} hour12 /></div></Row></Demo>
+      </div>
+      <div className="sc-grid g2" style={{ marginTop: 24 }}>
+        <Demo><span className="v-label">Gantt</span><Gantt tasks={[{ id: 'a', name: 'Set 1 · Zunahme', start: dd(-9), end: dd(-3), progress: 100, tone: 'green' }, { id: 'b', name: 'Set 2 · Anteile', start: dd(-5), end: dd(2), progress: 70 }, { id: 'c', name: 'Set 3 · Darstellen', start: dd(0), end: dd(8), progress: 25, tone: 'violet' }, { id: 'd', name: 'Mock exam', start: dd(7), end: dd(12), progress: 0, tone: 'orange' }]} /></Demo>
+        <Demo><span className="v-label">Availability — drag to paint</span><AvailabilityGrid value={slots} onChange={setSlots} /></Demo>
       </div>
     </Section>
   );

@@ -251,7 +251,7 @@ export function TimeField({ value, defaultValue = '09:30', onChange, size = 'md'
     </div>
   );
 }
-function TimeColumns({ h, m, step, onPick }: { h: number; m: number; step: number; onPick: (h: number, m: number) => void }) {
+export function TimeColumns({ h, m, step, onPick }: { h: number; m: number; step: number; onPick: (h: number, m: number) => void }) {
   const hs = Array.from({ length: 24 }, (_, i) => i); const ms = Array.from({ length: Math.ceil(60 / step) }, (_, i) => i * step);
   const hr = useRef<HTMLDivElement>(null), mr = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => { [hr.current, mr.current].forEach((c) => { const a = c?.querySelector<HTMLElement>('[data-on]'); if (c && a) c.scrollTop = a.offsetTop - c.clientHeight / 2 + a.clientHeight / 2; }); }, []);

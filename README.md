@@ -37,3 +37,7 @@ SVG, zero dependencies, responsive, animated on enter. Every chart has a hover t
 `LineChart` `AreaChart` (stacked) · `BarChart` (vertical / horizontal, grouped, stacked, lollipop) · `Histogram` · `ScatterChart` `BubbleChart` · `WaterfallChart` · `CandlestickChart` · `BoxPlot` · `PieChart` `DonutChart` · `RadarChart` · `Treemap` · `Heatmap` `CalendarHeatmap` · `FunnelChart` · `Gauge` `RadialProgress` · `BulletChart` · `SegmentedBar` · `Sparkline` · `StatTile` · `RankList`.
 
 Colour: series use the existing accent engine — series 1 is the live accent, the rest are hue-rotated copies at the identical lightness and chroma (`--s1…--s8`), so changing the accent re-tints every chart. Marks are square (no rounded bars or dots) and each chart sits in the same framed header + body as `Card`. Because the hues are deliberately close in saturation, identity never relies on colour alone: every chart has a legend, hover tooltip and a Table view.
+
+## Calendar & time
+
+`EventCalendar` (month grid + selected-day panel, week time-grid with a live now-line, agenda) · `WeekStrip` · `DateTimePicker` · `DurationInput` · `Countdown` · `Timer` · `Stopwatch` (laps) · `Clock` (analog, any time zone) · `DigitalClock` · `RelativeTime` · `Gantt` · `AvailabilityGrid` (drag to paint). Together with `Calendar`, `DatePicker`, `DateRangePicker`, `TimeField` and the restyled native `DateField`.

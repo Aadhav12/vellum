@@ -26,3 +26,4 @@ export * from './charts/cartesian';
 export * from './charts/radial';
 export * from './charts/matrix';
 export * from './charts/mini';
+export * from './Time';
