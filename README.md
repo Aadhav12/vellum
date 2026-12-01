@@ -1,6 +1,6 @@
 # Vellum
 
-A square, ink-on-paper React design system: 1px rules, zero radius, serif for the language being learned, mono for labels, and **one accent at a time** — twelve of them.
+A square, ink-on-paper React design system: 1px rules, zero radius, serif for the language being learned, mono for labels, and **one accent at a time** — twenty of them.
 
 ```bash
 npm install
@@ -10,10 +10,10 @@ npm run build    # typecheck + production build
 
 ## Colour
 
-Every accent is `oklch(0.60 0.066 <hue>)` (text: `oklch(0.465 0.058 <hue>)`), so all twelve share the original cyan's lightness and chroma — only hue moves.
+Every accent (except `slate`, which is deliberately near-neutral) is `oklch(0.60 0.066 <hue>)` (text: `oklch(0.465 0.058 <hue>)`), so all share the original cyan's lightness and chroma — only hue moves.
 
 ```html
-<html data-theme="light|dark" data-accent="rose|clay|amber|olive|green|jade|teal|cyan|azure|blue|violet|plum">
+<html data-theme="light|dark" data-accent="rose|red|clay|orange|amber|yellow|olive|lime|green|jade|teal|cyan|sky|azure|blue|indigo|violet|plum|magenta|slate">
 ```
 
 Any element can re-tint its subtree with `data-accent="…"`; single components take `tone="…"` (accents plus `green`, `red`, `warn`, `neutral`). Tokens live in `src/ds/tokens.css`.

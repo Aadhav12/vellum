@@ -4,7 +4,7 @@
 
    Every accent is generated in OKLCH at the SAME lightness and chroma as the
    original cyan (#4d8b96 → oklch(.60 .066 210)); only the hue angle moves.
-   That keeps all twelve accents at identical saturation + brightness.
+   That keeps all the accents at identical saturation + brightness.
    ========================================================================== */
 
 :root {
@@ -71,7 +71,7 @@
   color-scheme: dark;
 }
 
-/* ---- hue table: twelve accents ---- */
+/* ---- hue table: twenty accents ---- */
 [data-accent='rose']   { --h: 5; }
 [data-accent='clay']   { --h: 40; }
 [data-accent='amber']  { --h: 72; }
@@ -84,6 +84,14 @@
 [data-accent='blue']   { --h: 259; }
 [data-accent='violet'] { --h: 286; }
 [data-accent='plum']   { --h: 322; }
+[data-accent='red']    { --h: 22; }
+[data-accent='orange'] { --h: 55; }
+[data-accent='yellow'] { --h: 95; }
+[data-accent='lime']   { --h: 130; }
+[data-accent='sky']    { --h: 224; }
+[data-accent='indigo'] { --h: 272; }
+[data-accent='magenta']{ --h: 345; }
+[data-accent='slate']  { --h: 255; --accent-c: 0.02; }
 
 /* ---- tone: per-component colour override (accent names + semantic) ---- */
 [data-tone] { --tc: initial; --th: initial; }
@@ -99,6 +107,13 @@
 [data-tone='blue']   { --th: 259; }
 [data-tone='violet'] { --th: 286; }
 [data-tone='plum']   { --th: 322; }
+[data-tone='orange'] { --th: 55; }
+[data-tone='yellow'] { --th: 95; }
+[data-tone='lime']   { --th: 130; }
+[data-tone='sky']    { --th: 224; }
+[data-tone='indigo'] { --th: 272; }
+[data-tone='magenta']{ --th: 345; }
+[data-tone='slate']  { --th: 255; --tc: 0.02; }
 [data-tone='green']  { --th: 148; --tc: 0.072; }
 [data-tone='red']    { --th: 22;  --tc: 0.1; }
 [data-tone='warn']   { --th: 75;  --tc: 0.085; }

@@ -36,7 +36,7 @@ export function Badge({ count, dot, tone = 'accent', max = 99, children }: { cou
 }
 
 export function Avatar({ name, src, size = 32, tone, className }: { name: string; src?: string; size?: number; tone?: Tone; className?: string }) {
-  const hues: Tone[] = ['rose', 'clay', 'amber', 'olive', 'green', 'jade', 'teal', 'cyan', 'azure', 'blue', 'violet', 'plum'];
+  const hues: Tone[] = ['rose', 'orange', 'yellow', 'lime', 'green', 'jade', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'magenta', 'clay', 'amber', 'olive', 'azure', 'plum'];
   let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   const t = tone ?? hues[h % hues.length];
   const initials = name.split(/\s+/).slice(0, 2).map((s) => s[0]).join('').toUpperCase();

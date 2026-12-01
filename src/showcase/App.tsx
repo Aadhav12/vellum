@@ -6,7 +6,7 @@ import {
   Tag, TagInput, Textarea, TimeField, Ticks, Timeline, ToastProvider, ToggleButton, Tooltip, TopBar, UmlautBar, useToast, type DateRange, type Tone, type TickState,
 } from '../ds';
 
-const ACCENTS: Array<[Tone, number]> = [['rose', 5], ['clay', 40], ['amber', 72], ['olive', 112], ['green', 148], ['jade', 172], ['teal', 192], ['cyan', 210], ['azure', 236], ['blue', 259], ['violet', 286], ['plum', 322]];
+const ACCENTS: Array<[Tone, number]> = [['rose', 5], ['red', 22], ['clay', 40], ['orange', 55], ['amber', 72], ['yellow', 95], ['olive', 112], ['lime', 130], ['green', 148], ['jade', 172], ['teal', 192], ['cyan', 210], ['sky', 224], ['azure', 236], ['blue', 259], ['indigo', 272], ['violet', 286], ['plum', 322], ['magenta', 345], ['slate', 255]];
 const SECTIONS = ['Foundations', 'Buttons', 'Inputs', 'Selects', 'Date & time', 'Choice controls', 'Sliders', 'Feedback', 'Overlays', 'Navigation', 'Data display', 'Charts', 'Path', 'In context'];
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
 
@@ -43,7 +43,7 @@ export function App() {
         <main className="sc-main">
           <div className="sc-hero">
             <h1>Ink on paper, <em>one accent</em> at a time.</h1>
-            <p>Vellum is a square, hairline-ruled React component system. Twelve accents share one lightness and chroma — pick any and every control re-tints, in light or dark.</p>
+            <p>Vellum is a square, hairline-ruled React component system. Twenty accents share one lightness and chroma — pick any and every control re-tints, in light or dark.</p>
           </div>
           <Foundations accent={accent} setAccent={setAccent} />
           <Buttons /><Inputs /><Selects /><DateTime /><Choices /><Sliders /><Feedback /><Overlays openCmd={() => setCmd(true)} /><Navigation /><Data /><ChartsSec /><PathSec /><Context />
@@ -63,7 +63,7 @@ function Foundations({ accent, setAccent }: { accent: Tone; setAccent: (t: Tone)
   const [go, setGo] = useState(false);
   const eases: Array<[string, string]> = [['--ease · default', 'cubic-bezier(.2,.8,.2,1)'], ['--ease-in-out · travel', 'cubic-bezier(.65,0,.35,1)'], ['--ease-spring · pop', 'cubic-bezier(.34,1.56,.64,1)'], ['linear', 'linear']];
   return (
-    <Section n={1} title="Foundations" note="oklch(.60 .066 h) · same lightness + chroma, twelve hues">
+    <Section n={1} title="Foundations" note="oklch(.60 .066 h) · same lightness + chroma, twenty hues">
       <Demo label="Accent — click to retheme everything on this page">
         <div className="sc-swatches">{ACCENTS.map(([a, h]) => (
           <button key={a} type="button" data-accent={a} aria-pressed={accent === a} className="sc-sw" onClick={() => setAccent(a)}><div className="chips"><i /><i /><i /><i /></div><div className="meta">{a}<span>{h}°</span></div></button>
@@ -99,7 +99,7 @@ function Buttons() {
         <Demo label="Variants"><Row><Button variant="primary">Continue</Button><Button variant="accent">Start set</Button><Button>Retake</Button><Button variant="soft">Soft</Button><Button variant="ghost">Back</Button><Button variant="danger">Reset</Button><Button variant="link">Link style</Button><Button disabled>Locked</Button></Row>
           <span className="v-label">Sizes</span><Row><Button size="xs">Tiny</Button><Button size="sm">Small</Button><Button>Medium</Button><Button size="lg" variant="accent">Large</Button></Row>
           <span className="v-label">Icons &amp; keys</span><Row><Button variant="primary" icon="play">Start</Button><Button iconRight="arrowRight" variant="accent">Next</Button><Button icon="download">Export</Button><Button variant="primary" kbd="⏎">Check</Button></Row></Demo>
-        <Demo label="Tones — outline, soft, ghost take any accent"><Row>{(['rose', 'amber', 'olive', 'green', 'teal', 'blue', 'violet', 'plum'] as Tone[]).map((t) => <Button key={t} tone={t} size="sm">{t}</Button>)}</Row>
+        <Demo label="Tones — outline, soft, ghost take any accent"><Row>{(['red', 'orange', 'yellow', 'lime', 'green', 'teal', 'sky', 'blue', 'indigo', 'violet', 'magenta', 'slate'] as Tone[]).map((t) => <Button key={t} tone={t} size="sm">{t}</Button>)}</Row>
           <Row><div style={{ height: 10 }} /></Row><Row>{(['rose', 'olive', 'teal', 'violet'] as Tone[]).map((t) => <Button key={t} tone={t} variant="soft" size="sm">{t}</Button>)}{(['rose', 'olive', 'teal', 'violet'] as Tone[]).map((t) => <Button key={t} tone={t} variant="accent" size="sm">{t}</Button>)}</Row>
           <span className="v-label">States</span><Row><Button variant="primary" loading={load} onClick={() => { setLoad(true); setTimeout(() => setLoad(false), 1800); }}>{load ? 'Saving' : 'Click to load'}</Button><Button loading>Loading</Button><Button variant="accent" loading>Loading</Button></Row>
           <span className="v-label">Icon buttons</span><Row><IconButton icon="settings" label="Settings" /><IconButton icon="bell" label="Alerts" variant="outline" /><IconButton icon="heart" label="Like" variant="outline" active={p} onClick={() => setP(!p)} /><IconButton icon="trash" label="Delete" variant="danger" /><IconButton icon="plus" label="Add" variant="accent" /></Row>

@@ -14,7 +14,7 @@
 .sc-grid { display: grid; gap: 20px; } .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sc-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .sc-stack { display: flex; flex-direction: column; gap: 14px; }
 .sc-demo > .v-label { margin: 22px 0 10px; display: block; } .sc-demo > .v-label:first-child { margin-top: 0; }
-.sc-swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.sc-swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .sc-sw { border: var(--line); background: var(--paper); cursor: pointer; padding: 0; text-align: left; transition: transform var(--d3) var(--ease), box-shadow var(--d3) var(--ease); }
 .sc-sw:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--accent); } .sc-sw[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--ink); }
 .sc-sw .chips { display: grid; grid-template-columns: 3fr 1.2fr 1.2fr 1fr; height: 54px; border-bottom: var(--line); } .sc-sw .chips i:nth-child(1) { background: var(--accent); } .sc-sw .chips i:nth-child(2) { background: var(--accent-ink); } .sc-sw .chips i:nth-child(3) { background: var(--accent-20); } .sc-sw .chips i:nth-child(4) { background: var(--accent-10); }

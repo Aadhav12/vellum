@@ -5,14 +5,14 @@
    changing the accent re-tints every chart and nothing needs a second palette.
    ========================================================================== */
 :root, [data-theme], [data-accent], [data-tone] {
-  --s1: oklch(var(--accent-l) var(--accent-c) calc(var(--h) + 0));
-  --s2: oklch(var(--accent-l) var(--accent-c) calc(var(--h) + 180));
-  --s3: oklch(var(--accent-l) var(--accent-c) calc(var(--h) + 90));
-  --s4: oklch(var(--accent-l) var(--accent-c) calc(var(--h) + 270));
-  --s5: oklch(var(--accent-l) var(--accent-c) calc(var(--h) + 45));
-  --s6: oklch(var(--accent-l) var(--accent-c) calc(var(--h) + 225));
-  --s7: oklch(var(--accent-l) var(--accent-c) calc(var(--h) + 135));
-  --s8: oklch(var(--accent-l) var(--accent-c) calc(var(--h) + 315));
+  --s1: oklch(var(--accent-l) max(var(--accent-c), 0.066) calc(var(--h) + 0));
+  --s2: oklch(var(--accent-l) max(var(--accent-c), 0.066) calc(var(--h) + 180));
+  --s3: oklch(var(--accent-l) max(var(--accent-c), 0.066) calc(var(--h) + 90));
+  --s4: oklch(var(--accent-l) max(var(--accent-c), 0.066) calc(var(--h) + 270));
+  --s5: oklch(var(--accent-l) max(var(--accent-c), 0.066) calc(var(--h) + 45));
+  --s6: oklch(var(--accent-l) max(var(--accent-c), 0.066) calc(var(--h) + 225));
+  --s7: oklch(var(--accent-l) max(var(--accent-c), 0.066) calc(var(--h) + 135));
+  --s8: oklch(var(--accent-l) max(var(--accent-c), 0.066) calc(var(--h) + 315));
 }
 
 .c-frame { margin: 0; border: var(--line); background: var(--paper); transition: border-color var(--d2) var(--ease); }

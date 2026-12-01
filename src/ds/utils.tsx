@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 
-export type Tone = 'accent' | 'neutral' | 'green' | 'red' | 'warn' | 'rose' | 'clay' | 'amber' | 'olive' | 'jade' | 'teal' | 'cyan' | 'azure' | 'blue' | 'violet' | 'plum';
+export type Tone = 'accent' | 'neutral' | 'green' | 'red' | 'warn' | 'rose' | 'clay' | 'amber' | 'olive' | 'jade' | 'teal' | 'cyan' | 'azure' | 'blue' | 'violet' | 'plum' | 'orange' | 'yellow' | 'lime' | 'sky' | 'indigo' | 'magenta' | 'slate';
 export type Size = 'sm' | 'md' | 'lg';
 
 export const cx = (...a: unknown[]) => a.filter(Boolean).join(' ');
